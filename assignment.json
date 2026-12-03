@@ -1,0 +1,404 @@
+{
+ "framework": "Microsoft Agent Framework (Python)",
+ "ui": "angular",
+ "repo": "copilotkit-microsoft-agent-python-angular",
+ "docBase": "https://docs.copilotkit.ai/angular/ms-agent-python/",
+ "versions": {
+  "@copilotkit/angular": "0.6.0",
+  "@copilotkit/runtime": "1.85.0",
+  "@copilotkit/core": "1.85.0",
+  "@ag-ui/client": "1.0.4",
+  "@angular/core": "22.1.4",
+  "agent-framework-ag-ui": "1.8.1",
+  "agent-framework-core": "1.26.0",
+  "agent-framework-openai": "1.18.2"
+ },
+ "testedContext": {
+  "os": "Microsoft Windows 11 Home Single Language",
+  "packageManager": "npm 12 (Node 24.21.0)"
+ },
+ "pages": [
+  {
+   "id": "quickstart",
+   "label": "Angular",
+   "kind": "quickstart",
+   "group": null,
+   "child": false,
+   "docPath": "",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status from the team QA doc, Microsoft-agent-framework (Python) > Quickstart > Angular Quickstart: ✅ Working.",
+    "Note: the page shows no Microsoft Agent Framework backend; the harness uses the MS Agent Framework quickstart's Python main.py with single_user=True."
+   ],
+   "links": []
+  },
+  {
+   "id": "prebuilt-components",
+   "label": "Prebuilt Components",
+   "kind": "guide",
+   "group": "Chat",
+   "child": true,
+   "docPath": "prebuilt-components",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ],
+   "links": []
+  },
+  {
+   "id": "multimodal-attachments",
+   "label": "Multimodal Attachments",
+   "kind": "guide",
+   "group": "Chat",
+   "child": true,
+   "docPath": "multimodal-attachments",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "links": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ]
+  },
+  {
+   "id": "voice",
+   "label": "Voice",
+   "kind": "guide",
+   "group": "Chat",
+   "child": true,
+   "docPath": "voice",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status set by the owner (2026-12-03): no result in the team doc's Angular table."
+   ],
+   "links": []
+  },
+  {
+   "id": "clf-css",
+   "label": "CSS Customization",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/css",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "links": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ]
+  },
+  {
+   "id": "clf-slots",
+   "label": "Slots (Subcomponents)",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/slots",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "links": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ]
+  },
+  {
+   "id": "clf-headless-ui",
+   "label": "Headless UI",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/headless-ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ],
+   "links": []
+  },
+  {
+   "id": "threads-drawer",
+   "label": "Threads Drawer",
+   "kind": "guide",
+   "group": "Threads",
+   "child": true,
+   "docPath": "prebuilt-components/copilot-threads-drawer",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ],
+   "links": []
+  },
+  {
+   "id": "headless-threads",
+   "label": "Headless Threads",
+   "kind": "guide",
+   "group": "Threads",
+   "child": true,
+   "docPath": "headless-threads",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ],
+   "links": []
+  },
+  {
+   "id": "frontend-tools",
+   "label": "Frontend Tools",
+   "kind": "guide",
+   "group": "Basics",
+   "child": false,
+   "docPath": "frontend-tools",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "links": [],
+   "notes": [
+    "Status set by the owner (2026-12-03): no result in the team doc's Angular table."
+   ]
+  },
+  {
+   "id": "gen-ui-tool-based",
+   "label": "Components as Tools",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/tool-based",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "links": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ]
+  },
+  {
+   "id": "gen-ui-tool-rendering",
+   "label": "Tool Call Rendering",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/tool-rendering",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ],
+   "links": []
+  },
+  {
+   "id": "a2ui",
+   "label": "A2UI",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/a2ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ],
+   "links": []
+  },
+  {
+   "id": "mcp-apps",
+   "label": "MCP Apps",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/mcp-apps",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status set by the owner (2026-12-03): no result in the team doc's Angular table."
+   ],
+   "links": []
+  },
+  {
+   "id": "open-generative-ui",
+   "label": "Open Generative UI",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/open-generative-ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status set by the owner (2026-12-03): no result in the team doc's Angular table."
+   ],
+   "links": []
+  },
+  {
+   "id": "shared-state",
+   "label": "Shared State",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ],
+   "links": []
+  },
+  {
+   "id": "agent-readonly",
+   "label": "Agent Read-Only Context",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state/agent-readonly",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    1
+   ],
+   "links": [],
+   "notes": [
+    "Issue: Not Working (team QA doc, Guides (Angular))."
+   ]
+  },
+  {
+   "id": "human-in-the-loop",
+   "label": "HITL Overview",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "links": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ]
+  },
+  {
+   "id": "use-interrupt",
+   "label": "Pausing the Agent for Input",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/useInterrupt",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status set by the owner (2026-12-03): no result in the team doc's Angular table."
+   ],
+   "links": []
+  },
+  {
+   "id": "headless-interrupts",
+   "label": "Headless Interrupts",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/headless",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ],
+   "links": []
+  },
+  {
+   "id": "webmcp",
+   "label": "WebMCP",
+   "kind": "guide",
+   "group": "Interactivity",
+   "child": false,
+   "docPath": "webmcp",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "links": [],
+   "notes": [
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+   ]
+  },
+  {
+   "id": "readables",
+   "label": "Readables",
+   "kind": "guide",
+   "group": "Microsoft Agent Framework (Python)",
+   "child": true,
+   "docPath": "agent-app-context",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    2
+   ],
+   "links": [],
+   "notes": [
+    "Issue: the page's only frontend code is React (useAgentContext from @copilotkit/react-core/v2, useState, JSX); no Angular code is given.",
+    "Status set by the owner (2026-12-03): no result in the team doc's Angular table."
+   ]
+  },
+  {
+   "id": "multi-agent-subagents",
+   "label": "Sub-agents",
+   "kind": "guide",
+   "group": "Agent capabilities",
+   "child": false,
+   "docPath": "multi-agent/subagents",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    3
+   ],
+   "notes": [
+    "Issue: create_subagents_agent and the supervisor agent are never shown; the Angular snippet uses readDelegations, subAgentRendererConfig and SubAgentName, which are never defined.",
+    "Status set by the owner (2026-12-03): no result in the team doc's Angular table."
+   ],
+   "links": []
+  },
+  {
+   "id": "auth",
+   "label": "Authentication",
+   "kind": "guide",
+   "group": null,
+   "child": false,
+   "docPath": "auth",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
+   "links": [],
+   "notes": []
+  },
+  {
+   "id": "inspector",
+   "label": "Inspector",
+   "kind": "guide",
+   "group": "Debugging",
+   "child": true,
+   "docPath": "inspector",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
+   "links": [],
+   "notes": []
+  }
+ ]
+}

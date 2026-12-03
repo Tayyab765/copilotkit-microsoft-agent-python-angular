@@ -1,0 +1,16 @@
+[project]
+name = "agent-server"
+version = "0.1.0"
+requires-python = ">=3.10"
+# Doc: the Angular quickstart shows no Python agent (it defers to the Copilot Runtime guide, which has
+# none either). Packages from the Microsoft Agent Framework quickstart's Python tab
+# (docs.copilotkit.ai/ms-agent-python/quickstart): uv add agent-framework-ag-ui python-dotenv uvicorn agent-framework-openai azure-identity
+dependencies = [
+    "agent-framework-ag-ui",
+    "python-dotenv",
+    "uvicorn",
+    "agent-framework-openai",
+    "azure-identity",
+    # HARNESS: main.py imports FastAPI; the page never installs it (agent-framework-ag-ui may pull it in).
+    "fastapi",
+]
