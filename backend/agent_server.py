@@ -12,6 +12,7 @@ from agent_framework.ag_ui import add_agent_framework_fastapi_endpoint  # doc
 from azure.identity import DefaultAzureCredential  # doc
 from dotenv import load_dotenv  # doc
 from fastapi import FastAPI  # doc
+from fastapi.middleware.cors import CORSMiddleware  # HARNESS: allow Introduction page browser probe (/openapi.json)
 
 from agents.readables_agent import create_agent as create_readables_agent  # CHANGED: Readables page agent (verbatim file)
 from agents.subagents_agent import create_subagents_agent  # CHANGED: Sub-agents page agent (verbatim file)
@@ -47,6 +48,12 @@ agent = Agent(  # doc
 )
 
 app = FastAPI(title="Microsoft Agent Framework - Quickstart")  # doc
+app.add_middleware(  # HARNESS: allow browser connection check from Angular dev server (localhost:4380)
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
 # CHANGED: one endpoint per agent (doc: the single agent at path="/"). `default` serves the quickstart and
 # every guide page whose doc shows no agent of its own; Copilot Runtime (frontend/server.ts) binds each path.
 # CHANGED: single_user=True on each endpoint. As published, add_agent_framework_fastapi_endpoint(app, agent, path)

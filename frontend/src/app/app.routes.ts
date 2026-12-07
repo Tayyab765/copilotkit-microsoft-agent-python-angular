@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 
 import { AppChrome } from './components/app-chrome';
 import { appConfig as mcpAppsConfig } from './features/mcp-apps/app.config'; // HARNESS: MCP Apps page provider, route-scoped
+import { appConfig as a2uiConfig } from './features/a2ui/app.config'; // HARNESS: A2UI page provider, route-scoped
 import { appConfig as openGenUiConfig } from './features/open-generative-ui/app.config'; // HARNESS: Open Generative UI page provider, route-scoped
 
 /**
@@ -35,7 +36,7 @@ export const routes: Routes = [
   { path: 'frontend-tools/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.FrontendToolsDemo) },
   { path: 'gen-ui-tool-based/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiToolBasedDemo) },
   { path: 'gen-ui-tool-rendering/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiToolRenderingDemo) },
-  { path: 'a2ui/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.A2uiPageDemo) },
+  { path: 'a2ui/demo', providers: a2uiConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.A2uiPageDemo) },
   { path: 'mcp-apps/demo', providers: mcpAppsConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.McpAppsDemo) },
   { path: 'open-generative-ui/demo', providers: openGenUiConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.OpenGenerativeUiDemo) },
   {
@@ -86,7 +87,7 @@ export const routes: Routes = [
       { path: 'frontend-tools', loadComponent: () => import('./pages/doc-view'), data: { title: 'Frontend Tools', docPath: 'frontend-tools', demo: '/frontend-tools/demo', sources: ['src/app/features/tools/tool-feature-model.ts', 'src/app/features/tools/frontend-tools-chat.component.ts'] } },
       { path: 'gen-ui-tool-based', loadComponent: () => import('./pages/doc-view'), data: { title: 'Components as Tools', docPath: 'generative-ui/tool-based', demo: '/gen-ui-tool-based/demo', sources: ['src/app/features/gen-ui-tool-based/incident-card.component.ts', 'src/app/features/gen-ui-tool-based/tool-based-chat.component.ts'] } },
       { path: 'gen-ui-tool-rendering', loadComponent: () => import('./pages/doc-view'), data: { title: 'Tool Call Rendering', docPath: 'generative-ui/tool-rendering', demo: '/gen-ui-tool-rendering/demo', sources: ['src/app/features/gen-ui-tool-rendering/weather-card.component.ts', 'src/app/features/gen-ui-tool-rendering/tool-rendering-chat.component.ts'] } },
-      { path: 'a2ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'A2UI', docPath: 'generative-ui/a2ui', demo: '/a2ui/demo', sources: ['src/app/features/a2ui/a2ui-chat.component.ts'] } },
+      { path: 'a2ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'A2UI', docPath: 'generative-ui/a2ui', demo: '/a2ui/demo', sources: ['src/app/features/a2ui/app.config.ts', 'src/app/features/a2ui/a2ui-definitions.ts', 'src/app/features/a2ui/a2ui-catalog.ts', 'src/app/features/a2ui/a2ui-chat.component.ts'] } },
       { path: 'mcp-apps', loadComponent: () => import('./pages/doc-view'), data: { title: 'MCP Apps', docPath: 'generative-ui/mcp-apps', demo: '/mcp-apps/demo', sources: ['src/app/features/mcp-apps/app.config.ts'] } },
       { path: 'open-generative-ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'Open Generative UI', docPath: 'generative-ui/open-generative-ui', demo: '/open-generative-ui/demo', sources: ['src/app/features/open-generative-ui/app.config.ts'] } },
       { path: 'status', loadComponent: () => import('./pages/status') },

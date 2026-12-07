@@ -106,11 +106,23 @@ export const NAV: NavGroup[] = [
       { path: '/voice', hasDemo: true, title: 'Voice', docPath: '/angular/ms-agent-python/voice', summary: 'Voice page, verbatim.', status: 'working' },
       { path: '/clf-css', hasDemo: true, title: 'CSS Customization', docPath: '/angular/ms-agent-python/custom-look-and-feel/css', summary: 'CSS Customization page, verbatim.', status: 'working' },
       { path: '/clf-slots', hasDemo: true, title: 'Slots', docPath: '/angular/ms-agent-python/custom-look-and-feel/slots', summary: 'Slots page, verbatim.', status: 'working' },
-      { path: '/clf-headless-ui', hasDemo: true, title: 'Headless UI', docPath: '/angular/ms-agent-python/custom-look-and-feel/headless-ui', summary: 'Headless UI page, verbatim.', status: 'broken' },
+      { path: '/clf-headless-ui', hasDemo: true, title: 'Headless UI', docPath: '/angular/ms-agent-python/custom-look-and-feel/headless-ui', summary: 'Headless UI page, verbatim.', status: 'working', statusNote: "Minor fix: the page's code fails `ng serve` with TS2739 at runAgent({ agent }) because @copilotkit/angular 0.6.0 pins @ag-ui/client 1.0.2 while @copilotkit/core 1.90 uses 1.0.5. An npm override for one shared @ag-ui/client fixes the build; the doc code is unchanged. The demo runs in frontend-headless/ (:4381)." },
       { path: '/threads-drawer', hasDemo: true, title: 'Threads Drawer', docPath: '/angular/ms-agent-python/prebuilt-components/copilot-threads-drawer', summary: 'Threads Drawer page, verbatim.', status: 'working' },
       { path: '/headless-threads', hasDemo: true, title: 'Headless Threads', docPath: '/angular/ms-agent-python/headless-threads', summary: 'Headless Threads page, verbatim.', status: 'working' },
       { path: '/inspector', hasDemo: true, title: 'Inspector', docPath: '/angular/ms-agent-python/inspector', summary: 'Inspector page, verbatim.', status: 'working' },
       { path: '/auth', hasDemo: true, title: 'Authentication', docPath: '/angular/ms-agent-python/auth', summary: 'Authentication page, verbatim.', status: 'working' },
+    ],
+  },
+  // HARNESS: Frontend Tools + Generative UI pages (routes already in app.routes.ts, missing from the nav).
+  {
+    title: 'Frontend tools & Generative UI',
+    routes: [
+      { path: '/frontend-tools', hasDemo: true, title: 'Frontend Tools', docPath: '/angular/ms-agent-python/frontend-tools', summary: 'Frontend Tools page, verbatim.', status: 'working' },
+      { path: '/gen-ui-tool-based', hasDemo: true, title: 'Components as Tools', docPath: '/angular/ms-agent-python/generative-ui/tool-based', summary: 'Components as Tools page, verbatim.', status: 'working' },
+      { path: '/gen-ui-tool-rendering', hasDemo: true, title: 'Tool Call Rendering', docPath: '/angular/ms-agent-python/generative-ui/tool-rendering', summary: 'Tool Call Rendering page, verbatim.', status: 'working' },
+      { path: '/a2ui', hasDemo: true, title: 'A2UI', docPath: '/angular/ms-agent-python/generative-ui/a2ui', summary: 'A2UI page, verbatim.', status: 'working' },
+      { path: '/mcp-apps', hasDemo: true, title: 'MCP Apps', docPath: '/angular/ms-agent-python/generative-ui/mcp-apps', summary: 'MCP Apps page, verbatim.', status: 'working' },
+      { path: '/open-generative-ui', hasDemo: true, title: 'Open Generative UI', docPath: '/angular/ms-agent-python/generative-ui/open-generative-ui', summary: 'Open Generative UI page, verbatim.', status: 'working' },
     ],
   },
 ];

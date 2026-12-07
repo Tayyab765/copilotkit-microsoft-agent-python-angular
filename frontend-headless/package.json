@@ -2,7 +2,7 @@
   "name": "frontend-headless",
   "version": "0.0.0",
   "private": true,
-  "//": "HARNESS: Headless UI fails ng serve compile with today's packages (FINDINGS #N); isolated so other pages can film. Deps = Angular scaffold + the doc install line only (npm install @copilotkit/angular @angular/cdk @copilotkit/runtime), unpatched.",
+  "//": "HARNESS: Headless UI fails ng serve compile with today's packages (FINDINGS #N); isolated so other pages can film. Deps = Angular scaffold + the doc install line only (npm install @copilotkit/angular @angular/cdk @copilotkit/runtime), plus the @ag-ui/client override below.",
   "scripts": {
     "start": "ng serve --port 4381"
   },
@@ -26,5 +26,9 @@
     "@types/node": "^26.2.0",
     "tsx": "^4.23.12",
     "typescript": "~6.0.2"
-  }
+  },
+  "overrides": {
+    "@ag-ui/client": "1.0.5"
+  },
+  "//overrides": "HARNESS (minor fix, FINDINGS.md Headless UI): @copilotkit/angular 0.6.0 pins @ag-ui/client 1.0.2 while @copilotkit/core 1.90 uses 1.0.5; two AbstractAgent types make runAgent({ agent }) fail TS2739. One shared @ag-ui/client fixes the build; the doc code is unchanged."
 }

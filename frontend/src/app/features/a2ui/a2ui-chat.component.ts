@@ -3,9 +3,9 @@
  * `productCatalog` is never defined, and the catalog snippets around it use identifiers the page
  * never defines either (`dynamicString`, `AcmeBadge`, `PanelComponent`, every import). Those files
  * are kept verbatim in frontend/doc-verbatim/a2ui/ (outside src/, so `ng serve` keeps building) and
- * type-checked during the take. HARNESS: this chat runs on the app-root provider, which has the
- * page's `recovery` options and no catalog (the one the page never gives), with the runtime's
- * `a2ui: {}` (frontend/server.ts).
+ * type-checked during the take. HARNESS: this chat runs under the page's provider
+ * (a2ui/app.config.ts, route providers) with an ADDED `productCatalog` (a2ui-catalog.ts, built
+ * from the page's `fixedDefinitions`), and the runtime's `a2ui: {}` (frontend/server.ts).
  * https://docs.copilotkit.ai/angular/ms-agent-python/generative-ui/a2ui
  */
 import { Component } from '@angular/core';
