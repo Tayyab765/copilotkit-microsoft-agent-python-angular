@@ -1,0 +1,15 @@
+/* components : chat stylesheet (Components and surfaces, step 3, Angular tab, src/styles.css, verbatim) */
+@import "@copilotkit/angular/styles.css";
+
+/* HARNESS: the bar above each demo (src/main.ts): title, the prompt to send, links back. Not doc code. */
+body { margin: 0; }
+.genui-bar {
+  display: flex; align-items: center; gap: 12px; height: 40px; box-sizing: border-box; padding: 0 16px;
+  border-bottom: 1px solid #e2e8f0; background: #fff; font: 14px/1.2 system-ui, sans-serif; color: #0f172a;
+}
+.genui-bar a { color: #334155; text-decoration: none; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 10px; white-space: nowrap; }
+.genui-bar a.doc { margin-left: auto; color: #2563eb; border-color: transparent; }
+.genui-bar .muted { color: #64748b; white-space: nowrap; }
+.genui-bar .try { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #334155; }
+.genui-bar .try b { color: #4338ca; }
+body.has-genui-bar app-root { display: block; height: calc(100dvh - 40px); }

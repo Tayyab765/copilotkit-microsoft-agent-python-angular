@@ -6,6 +6,8 @@
 #   4380 ng serve (doc: 4200)
 #   4381 ng serve for frontend-headless/ (Headless UI page only: its verbatim code fails to compile with
 #        today's packages, FINDINGS.md minor notes, so it runs apart and the other pages still build)
+#   4382 ng serve for frontend-genui/ (Components and surfaces pages: @copilotkit/angular 0.7.0 and a root
+#        provideGenerativeUI per page) and 8592 its Copilot Runtime (frontend-genui/server.ts, runtime 1.91)
 # Keys: backend/.env (OPENAI_API_KEY), frontend/.env.intelligence (CPK_INTELLIGENCE_API_KEY); see .env.example.
 cd "$(dirname "$0")"
 mkdir -p logs
@@ -20,4 +22,6 @@ done
 (cd frontend && npx tsx server.ts > ../logs/runtime-8590.log 2>&1) &
 (cd frontend && npm start > ../logs/angular-4380.log 2>&1) &
 (cd frontend-headless && npm start > ../logs/angular-headless-4381.log 2>&1) &  # HARNESS: isolated Headless UI app
+(cd frontend-genui && npx tsx server.ts > ../logs/runtime-genui-8592.log 2>&1) &  # HARNESS: Components and surfaces runtime
+(cd frontend-genui && npm start > ../logs/angular-genui-4382.log 2>&1) &  # HARNESS: Components and surfaces app
 wait

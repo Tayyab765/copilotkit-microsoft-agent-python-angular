@@ -31,6 +31,17 @@ import {
   runVoicePageAction,
   runWebmcpAction,
 } from './maf.actions';
+import {
+  runGenUiComponentsAction,
+  runGenUiSurfacesAction,
+  runGenUiCatalogsAction,
+  runGenUiStandardCatalogAction,
+  runGenUiStateActionsAction,
+  runGenUiThemingAction,
+  runGenUiTransportsAction,
+  runGenUiMarkdownModeAction,
+  runGenUiFromA2uiAction,
+} from './genui.actions'; // HARNESS: Components and surfaces pages (frontend-genui/)
 
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
 export const ACTION_MAP: Record<string, PageActionHandler> = {
@@ -57,6 +68,15 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'multi-agent-subagents': runSubagentsPageAction,
   auth: runAuthPageAction,
   inspector: runInspectorPageAction,
+  'gen-ui-components': runGenUiComponentsAction,
+  'gen-ui-surfaces': runGenUiSurfacesAction,
+  'gen-ui-catalogs': runGenUiCatalogsAction,
+  'gen-ui-standard-catalog': runGenUiStandardCatalogAction,
+  'gen-ui-state-actions': runGenUiStateActionsAction,
+  'gen-ui-theming': runGenUiThemingAction,
+  'gen-ui-transports': runGenUiTransportsAction,
+  'gen-ui-markdown-mode': runGenUiMarkdownModeAction,
+  'gen-ui-from-a2ui': runGenUiFromA2uiAction,
 };
 
 export async function executePageAction(

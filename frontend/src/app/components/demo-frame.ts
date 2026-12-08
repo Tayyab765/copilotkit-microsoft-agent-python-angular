@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { findRoute } from '../lib/nav-config';
+import { findTryIt } from '../lib/try-it'; // HARNESS: the page's test prompt, shown in the bar
 
 /**
  * Thin bar above a chrome-free demo route. Everything below it is the running
@@ -22,6 +23,12 @@ import { findRoute } from '../lib/nav-config';
         >
         <span class="font-semibold text-slate-900">{{ title() }}</span>
         <span class="text-slate-500">live demo</span>
+        @if (tryIt(); as t) {
+          <span class="ml-2 min-w-0 truncate text-slate-700" [title]="t.prompt + (t.followUp ? ' → ' + t.followUp : '')">
+            <span class="font-semibold text-[var(--accent-ink)]">Try:</span> {{ t.prompt }}
+            @if (t.followUp) { <span class="text-slate-500">→ then:</span> {{ t.followUp }} }
+          </span>
+        }
       </div>
       <div class="min-h-0 flex-1">
         <ng-content />
@@ -35,6 +42,9 @@ export class DemoFrame {
 
   /** HARNESS: explicit title for demo routes that have no entry in nav-config. */
   readonly heading = input<string>();
+
+  /** HARNESS: the page's prompt (lib/try-it.ts). */
+  protected readonly tryIt = computed(() => findTryIt(this.backTo()));
 
   protected readonly title = computed(
     () => this.heading() ?? findRoute(this.backTo())?.title ?? 'Demo',

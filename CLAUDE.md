@@ -21,6 +21,8 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 - Ports (never 3000 / 8000):
   - **4380**: frontend (ng serve)
   - **4381**: ng serve for frontend-headless/ (Headless UI page only)
+  - **4382**: ng serve for frontend-genui/ (Components and surfaces pages)
+  - **8592**: Copilot Runtime for frontend-genui/ (frontend-genui/server.ts, runtime 1.91)
   - **8590**: Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts
   - **8591**: agent server (backend/agent_server.py, Microsoft Agent Framework): /default, /subagents, /readables, /health
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
@@ -28,6 +30,7 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 - Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8590); it binds the Python agent server (8591) with `HttpAgent`.
 - The Angular quickstart shows no Microsoft Agent Framework code: backend/agent_server.py is the MS Agent Framework quickstart's Python main.py (HARNESS), one endpoint per agent.
 - The Headless UI page runs alone in `frontend-headless/` (4381).
+- The Components and surfaces pages (main MS Agent Framework sidebar, Generative UI > Declarative, Angular tabs) run in `frontend-genui/` (4382, runtime 8592): `provideGenerativeUI` must be in the root providers and each page has its own catalog, so `src/main.ts` bootstraps the page's own `app.config.ts` by URL. `/genui` on the agent server is evidence only (FINDINGS.md #4); the demos use `/default`.
 - Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).
 - Page statuses are taken from the team QA doc, not probed.
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.

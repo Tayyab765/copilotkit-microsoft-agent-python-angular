@@ -54,3 +54,16 @@ export class McpAppsDemo {}
   template: `<app-demo-frame backTo="/" heading="Open Generative UI"><app-open-gen-ui-chat /></app-demo-frame>`,
 })
 export class OpenGenerativeUiDemo {}
+
+// HARNESS: the Components and surfaces pages (docs.copilotkit.ai/ms-agent-python/generative-ui/components, Angular
+// tabs) need @copilotkit/angular 0.7.0 and provideGenerativeUI in the ROOT providers, one catalog per page, so they
+// run in their own app, frontend-genui/ (ng serve :4382, runtime :8592). Their <id>/demo routes only forward there.
+@Component({
+  selector: 'app-genui-demo-forward',
+  template: ``,
+})
+export class GenUiDemoForward {
+  constructor() {
+    if (typeof window !== 'undefined') window.location.replace('http://localhost:4382' + window.location.pathname);
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "frontend-genui",
+  "version": "0.0.0",
+  "//": "HARNESS: own Angular app for the Components and surfaces pages (docs.copilotkit.ai/ms-agent-python/generative-ui/components, Angular tabs). provideGenerativeUI must be in the root providers (the doc), so these pages cannot share the main frontend's root. Dependencies: an Angular 22 app + the doc's Angular install step, run as published.",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --port 4382",
+    "build": "ng build",
+    "runtime": "tsx server.ts"
+  },
+  "private": true,
+  "packageManager": "npm@12.0.2",
+  "dependencies": {
+    "@ag-ui/client": "^1.0.5",
+    "@angular/cdk": "^22.3.2",
+    "@angular/common": "^22.1.3",
+    "@angular/compiler": "^22.1.3",
+    "@angular/core": "^22.1.3",
+    "@angular/forms": "^22.1.3",
+    "@angular/platform-browser": "^22.1.3",
+    "@angular/router": "^22.1.3",
+    "@copilotkit/angular": "^0.7.0",
+    "@copilotkit/runtime": "^1.91.0",
+    "@tanstack/ai": "^1.11.0",
+    "@tanstack/ai-openai": "^1.2.1",
+    "chart.js": "^4.6.3",
+    "lucide": "^1.88.0",
+    "maplibre-gl": "^6.21.0",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.1.5",
+    "@angular/cli": "^22.1.5",
+    "@angular/compiler-cli": "^22.1.3",
+    "@types/node": "^26.2.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.2"
+  },
+  "//dependencies": "Doc install step (Components and surfaces, Angular tab), as published: npm install @copilotkit/angular @angular/cdk @copilotkit/runtime @tanstack/ai @tanstack/ai-openai; npm install -D tsx; optional: npm install chart.js maplibre-gl lucide. ADDED: @ag-ui/client for the HttpAgent in server.ts (MS Agent Framework agent server, as in frontend/server.ts)."
+}

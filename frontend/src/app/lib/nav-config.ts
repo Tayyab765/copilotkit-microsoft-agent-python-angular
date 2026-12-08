@@ -125,6 +125,22 @@ export const NAV: NavGroup[] = [
       { path: '/open-generative-ui', hasDemo: true, title: 'Open Generative UI', docPath: '/angular/ms-agent-python/generative-ui/open-generative-ui', summary: 'Open Generative UI page, verbatim.', status: 'working' },
     ],
   },
+  // HARNESS: Components and surfaces pages. They sit in the main Microsoft Agent Framework sidebar
+  // (docs.copilotkit.ai/ms-agent-python, Generative UI > Declarative) with Angular tabs; demos in frontend-genui/ (:4382).
+  {
+    title: 'Components and surfaces',
+    routes: [
+      { path: '/gen-ui-components', hasDemo: true, title: 'Components and surfaces', docPath: '/ms-agent-python/generative-ui/components', summary: 'Components and surfaces page (Angular tab), verbatim.', status: 'broken', statusNote: "FINDINGS.md #4: no Microsoft Agent Framework agent is given; the quickstart agent never gets the render_ui guide, so nothing renders." },
+      { path: '/gen-ui-surfaces', hasDemo: true, title: 'Surfaces', docPath: '/ms-agent-python/generative-ui/components/surfaces', summary: 'Surfaces page (Angular tab), verbatim.', status: 'broken', statusNote: "FINDINGS.md #4: no Microsoft Agent Framework agent is given; the quickstart agent never gets the render_ui guide, so nothing renders. #5: the page's example needs a product tool no page gives." },
+      { path: '/gen-ui-catalogs', hasDemo: true, title: 'Catalogs', docPath: '/ms-agent-python/generative-ui/components/catalogs', summary: 'Catalogs page (Angular tab), verbatim.', status: 'broken', statusNote: "FINDINGS.md #4: no Microsoft Agent Framework agent is given; the quickstart agent never gets the render_ui guide, so nothing renders." },
+      { path: '/gen-ui-standard-catalog', hasDemo: true, title: 'Standard catalog', docPath: '/ms-agent-python/generative-ui/components/standard-catalog', summary: 'Standard catalog page (Angular tab), verbatim.', status: 'broken', statusNote: "FINDINGS.md #4: no Microsoft Agent Framework agent is given; the quickstart agent never gets the render_ui guide, so nothing renders." },
+      { path: '/gen-ui-state-actions', hasDemo: true, title: 'State and actions', docPath: '/ms-agent-python/generative-ui/components/state-and-actions', summary: 'State and actions page (Angular tab), verbatim.', status: 'broken', statusNote: "FINDINGS.md #4: no Microsoft Agent Framework agent is given; the quickstart agent never gets the render_ui guide, so nothing renders." },
+      { path: '/gen-ui-theming', hasDemo: true, title: 'Theming', docPath: '/ms-agent-python/generative-ui/components/theming', summary: 'Theming page (Angular tab), verbatim.', status: 'broken', statusNote: "FINDINGS.md #4: no Microsoft Agent Framework agent is given; the quickstart agent never gets the render_ui guide, so nothing renders." },
+      { path: '/gen-ui-transports', hasDemo: true, title: 'Transports', docPath: '/ms-agent-python/generative-ui/components/transports', summary: 'Transports page (Angular tab), verbatim.', status: 'broken', statusNote: "FINDINGS.md #4: no Microsoft Agent Framework agent is given; the quickstart agent never gets the render_ui guide, so nothing renders." },
+      { path: '/gen-ui-markdown-mode', hasDemo: true, title: 'Markdown mode', docPath: '/ms-agent-python/generative-ui/components/markdown-mode', summary: 'Markdown mode page (Angular tab), verbatim.', status: 'broken', statusNote: "FINDINGS.md #4: no Microsoft Agent Framework agent is given; the quickstart agent never gets the render_ui guide, so nothing renders." },
+      { path: '/gen-ui-from-a2ui', hasDemo: true, title: 'Adopt from A2UI', docPath: '/ms-agent-python/generative-ui/components/from-a2ui', summary: 'Adopt from A2UI page (Angular tab), verbatim.', status: 'broken', statusNote: "FINDINGS.md #4: no Microsoft Agent Framework agent is given; the quickstart agent never gets the render_ui guide, so nothing renders." },
+    ],
+  },
 ];
 
 export const ALL_ROUTES: RouteMeta[] = NAV.flatMap((g) => g.routes);

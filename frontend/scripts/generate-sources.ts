@@ -19,6 +19,9 @@ const TARGETS = [
   'src/app/app.config.ts',
   'src/app/features',
   '../frontend-headless/src/app/features', // HARNESS: Headless UI isolated (compile break)
+  '../frontend-genui/src', // HARNESS: Components and surfaces pages (own app, root generative UI provider)
+  '../frontend-genui/server.ts',
+  '../frontend-genui/doc-verbatim',
   '../backend/agent_server.py',
   '../backend/agents', // CHANGED: Microsoft Agent Framework page agents (Sub-agents, Readables)
   'doc-verbatim/readables', // CHANGED: Readables page's React snippet, verbatim

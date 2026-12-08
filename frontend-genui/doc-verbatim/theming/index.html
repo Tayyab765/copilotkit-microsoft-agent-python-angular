@@ -1,0 +1,13 @@
+<!-- doc: Theming, "Dark mode", Angular tab, src/index.html, verbatim. Not mounted: frontend-genui/src/index.html is
+     shared by all nine demos, and this script turned every demo dark on a machine set to dark mode (HARNESS: the
+     demos stay light). Theming's main feature, the `theme` option, runs in src/app/features/theming/app.config.ts. -->
+<head>
+  <script>
+    (() => {
+      const media = matchMedia("(prefers-color-scheme: dark)");
+      const apply = () => document.documentElement.classList.toggle("dark", media.matches);
+      apply();
+      media.addEventListener("change", apply);
+    })();
+  </script>
+</head>

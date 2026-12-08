@@ -37,3 +37,4 @@ backend/uv.lock                linguist-generated=true -diff
 
 # So is the embedded source map: it mirrors files that are already in the diff.
 frontend/src/app/lib/generated-sources.ts linguist-generated=true -diff
+frontend-genui/package-lock.json linguist-generated=true -diff

@@ -3,6 +3,18 @@
 What the CopilotKit Angular + Microsoft Agent Framework (Python) docs changed under this repo.
 Only pages that actually moved are recorded; a sync that finds everything unchanged writes nothing here at all.
 
+## 2026-12-07 (https://docs.copilotkit.ai/ms-agent-python/generative-ui/components, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/surfaces, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/catalogs, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/standard-catalog, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/state-and-actions, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/theming, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/transports, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/markdown-mode, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/from-a2ui)
+
+- https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/theming: NEW new (+203 / -0)
+- https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/catalogs: NEW new (+565 / -0)
+- https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/standard-catalog: NEW new (+235 / -0)
+- https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/surfaces: NEW new (+427 / -0)
+- https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/state-and-actions: NEW new (+566 / -0)
+- https://docs.copilotkit.ai/ms-agent-python/generative-ui/components: NEW new (+793 / -0)
+- https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/transports: NEW new (+141 / -0)
+- https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/from-a2ui: NEW new (+278 / -0)
+- https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/markdown-mode: NEW new (+188 / -0)
+
 ## 2026-12-03
 
 - voice: NEW new (+63 / -0)

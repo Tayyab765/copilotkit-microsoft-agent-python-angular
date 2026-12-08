@@ -1,6 +1,6 @@
 {
  "root": "angular/ms-agent-python",
- "savedAt": "2026-12-03",
+ "savedAt": "2026-12-07",
  "pages": {
   "/angular/ms-agent-python/webmcp": [
    "/angular/ms-agent-python/frontend-tools"
@@ -56,6 +56,15 @@
    "/angular/ms-agent-python/backend/copilot-runtime",
    "/angular/ms-agent-python/backend/runtime-endpoints",
    "/angular/ms-agent-python/runtime-server-adapter"
-  ]
+  ],
+  "/ms-agent-python/generative-ui/components/theming": [],
+  "/ms-agent-python/generative-ui/components/surfaces": [],
+  "/ms-agent-python/generative-ui/components/catalogs": [],
+  "/ms-agent-python/generative-ui/components/state-and-actions": [],
+  "/ms-agent-python/generative-ui/components/standard-catalog": [],
+  "/ms-agent-python/generative-ui/components": [],
+  "/ms-agent-python/generative-ui/components/markdown-mode": [],
+  "/ms-agent-python/generative-ui/components/transports": [],
+  "/ms-agent-python/generative-ui/components/from-a2ui": []
  }
 }
