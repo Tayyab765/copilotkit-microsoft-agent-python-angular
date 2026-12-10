@@ -1,6 +1,6 @@
 /**
  * Page actions for the Components and surfaces pages (docs.copilotkit.ai/ms-agent-python/generative-ui/components
- * and its children, Angular tabs). The demos run in frontend-genui/ (ng serve :4382, runtime :8592); the main
+ * and its children, Angular tabs). The demos run in frontend-genui/ (ng serve :4802, runtime :8802); the main
  * frontend's <id>/demo routes forward there. Each action checks the effect its page promises and calls ctx.fail
  * when it is missing.
  */

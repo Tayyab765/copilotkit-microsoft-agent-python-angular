@@ -371,7 +371,7 @@ export const PAGES = definePages([
   },
   // HARNESS: Components and surfaces pages. They sit in the main Microsoft Agent Framework sidebar
   // (docs.copilotkit.ai/ms-agent-python/..., Generative UI > Declarative), not under docBaseUrl, with Angular code
-  // in a tab: full doc URLs. Demos run in frontend-genui/ (ng serve :4382, runtime :8592); appended at the end so
+  // in a tab: full doc URLs. Demos run in frontend-genui/ (ng serve :4802, runtime :8802); appended at the end so
   // the clip numbers of the pages above stay the same.
   {
     id: 'gen-ui-components',

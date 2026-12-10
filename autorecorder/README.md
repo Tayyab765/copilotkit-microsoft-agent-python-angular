@@ -22,7 +22,7 @@ Every server must be up first — the recorder refuses to start otherwise, becau
 a video of a dead page is worse than no video.
 
 ```bash
-bash start-all.sh     # agent server :8591, Copilot Runtime :8590, ng serve :4380, headless app :4381, genui app :4382 + runtime :8592
+bash start-all.sh     # agent server :8801, Copilot Runtime :8800, ng serve :4800, headless app :4801, genui app :4802 + runtime :8802
 ```
 
 Then:
@@ -67,8 +67,8 @@ so clip numbers follow the docs sidebar. Some pages need more than the main app:
 
 | Page | What it needs |
 |---|---|
-| Headless UI | its own app, `frontend-headless/` on :4381 (its code fails to compile, FINDINGS.md minor notes) |
-| Components and surfaces (9 pages) | their own app, `frontend-genui/` on :4382 with its runtime on :8592 (root `provideGenerativeUI`, `@copilotkit/angular` 0.7.0) |
+| Headless UI | its own app, `frontend-headless/` on :4801 (its code fails to compile, FINDINGS.md minor notes) |
+| Components and surfaces (9 pages) | their own app, `frontend-genui/` on :4802 with its runtime on :8802 (root `provideGenerativeUI`, `@copilotkit/angular` 0.7.0) |
 | Threads Drawer, Headless Threads | `CPK_INTELLIGENCE_API_KEY` for the runtime's `/threads` mount |
 | Voice | the fake microphone `fakeMicWav` (`frontend/public/voice-sample.wav`) |
 | Multimodal Attachments | the chart fixture `assets/quarterly_revenue.png` |

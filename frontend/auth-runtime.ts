@@ -3,14 +3,14 @@
  * https://docs.copilotkit.ai/angular/ms-agent-python/auth
  *
  * HARNESS: the page shows only the `createCopilotNodeListener(...)` call. `runtime` and
- * `verifySession` are not on the page. server.ts serves this listener under /auth on port 8590,
+ * `verifySession` are not on the page. server.ts serves this listener under /auth on port 8800,
  * so it sees the page's own basePath "/api/copilotkit".
  */
 import { CopilotRuntime } from "@copilotkit/runtime/v2"; // HARNESS
 import { HttpAgent } from "@ag-ui/client"; // HARNESS
 import { createCopilotNodeListener } from "@copilotkit/runtime/v2/node";
 
-const agentUrl = process.env["AGENT_URL"] ?? "http://localhost:8591/default"; // HARNESS: Microsoft Agent Framework agent server
+const agentUrl = process.env["AGENT_URL"] ?? "http://localhost:8801/default"; // HARNESS: Microsoft Agent Framework agent server
 const runtime = new CopilotRuntime({ agents: { default: new HttpAgent({ url: agentUrl }) } }); // HARNESS
 // HARNESS: the page never defines verifySession; accept the Showcase's demo token only.
 const verifySession = async (token: string) => (token === "demo-token-123" ? { userId: "demo" } : null);

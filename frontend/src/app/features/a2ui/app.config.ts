@@ -10,7 +10,7 @@ import { productCatalog } from "./a2ui-catalog"; // ADDED: the page never define
 export const appConfig: ApplicationConfig = {
   providers: [
     provideCopilotKit({
-      runtimeUrl: "http://localhost:8590/api/copilotkit", // HARNESS: doc says "/api/copilotkit" (relative, ng serve has no proxy); runtime on 8590
+      runtimeUrl: "http://localhost:8800/api/copilotkit", // HARNESS: doc says "/api/copilotkit" (relative, ng serve has no proxy); runtime on 8800
       a2ui: {
         catalog: productCatalog,
         recovery: { showAfterMs: 2_000, showAfterAttempts: 2 },

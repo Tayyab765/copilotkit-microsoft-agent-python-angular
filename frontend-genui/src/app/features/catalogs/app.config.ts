@@ -8,7 +8,7 @@ import { shopUI } from "./shop-ui"; // ADDED: the snippet is a fragment
 
 export const appConfig: ApplicationConfig = { // ADDED: the snippet is a fragment
   providers: [
-    provideCopilotKit({ runtimeUrl: "http://localhost:8592/api/copilotkit" }), // CHANGED: doc "/api/copilotkit" (relative; ng serve has no proxy, the runtime is its own process on 8592)
+    provideCopilotKit({ runtimeUrl: "http://localhost:8802/api/copilotkit" }), // CHANGED: doc "/api/copilotkit" (relative; ng serve has no proxy, the runtime is its own process on 8802)
     provideGenerativeUI({ ui: shopUI }),
   ],
 }; // ADDED

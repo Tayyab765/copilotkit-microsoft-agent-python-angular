@@ -74,7 +74,7 @@ function showBar(info: (typeof INFO)[string]): void {
   bar.className = 'genui-bar';
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   bar.innerHTML =
-    `<a href="http://localhost:4380/${id}">← Notes &amp; source</a>` +
+    `<a href="http://localhost:4800/${id}">← Notes &amp; source</a>` +
     `<strong>${esc(info.title)}</strong><span class="muted">live demo</span>` +
     `<span class="try" title="${esc(info.prompt)}"><b>Try:</b> ${esc(info.prompt)}` +
     (info.then ? ` <span class="muted">→ then:</span> ${esc(info.then)}` : '') +

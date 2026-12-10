@@ -6,7 +6,7 @@ import { provideGenerativeUI, standardUI } from "@copilotkit/angular/generative-
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideCopilotKit({ runtimeUrl: "http://localhost:8592/api/copilotkit" }), // CHANGED: doc :8200, harness runtime on 8592
+    provideCopilotKit({ runtimeUrl: "http://localhost:8802/api/copilotkit" }), // CHANGED: doc :8200, harness runtime on 8802
     provideGenerativeUI({ ui: standardUI }),
   ],
 };

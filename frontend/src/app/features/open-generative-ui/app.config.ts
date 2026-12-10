@@ -25,7 +25,7 @@ const setDashboardFilter: SandboxFunction = {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideCopilotKit({
-      runtimeUrl: "http://localhost:8590/api/copilotkit", // HARNESS: doc says "/api/copilotkit" (relative, ng serve has no proxy); runtime on 8590
+      runtimeUrl: "http://localhost:8800/api/copilotkit", // HARNESS: doc says "/api/copilotkit" (relative, ng serve has no proxy); runtime on 8800
       openGenerativeUI: {
         sandboxFunctions: [setDashboardFilter],
       },

@@ -1,5 +1,5 @@
 // doc: docs.copilotkit.ai/ms-agent-python/generative-ui/components, step 2, Angular tab, server.ts, verbatim.
-// Not run: the harness runtime is frontend-genui/server.ts (Microsoft Agent Framework agent, port 8592).
+// Not run: the harness runtime is frontend-genui/server.ts (Microsoft Agent Framework agent, port 8802).
 import { createServer } from "node:http";
 import { chat } from "@tanstack/ai";
 import { openaiText } from "@tanstack/ai-openai";

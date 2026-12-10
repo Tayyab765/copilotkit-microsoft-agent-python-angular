@@ -4,7 +4,7 @@
   "//": "HARNESS: own Angular app for the Components and surfaces pages (docs.copilotkit.ai/ms-agent-python/generative-ui/components, Angular tabs). provideGenerativeUI must be in the root providers (the doc), so these pages cannot share the main frontend's root. Dependencies: an Angular 22 app + the doc's Angular install step, run as published.",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve --port 4382",
+    "start": "ng serve --port 4802",
     "build": "ng build",
     "runtime": "tsx server.ts"
   },

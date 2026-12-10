@@ -4,7 +4,7 @@
  * Shape: the Node listener from @copilotkit/runtime/v2/node (standalone Angular quickstart), with an
  * HttpAgent pointed at the Microsoft Agent Framework agent server in ../backend (agent_server.py mounts each agent
  * at /<name>, the quickstart's "point Copilot Runtime at http://localhost:8000/<agent name>").
- * Ports: runtime 8590 (doc: 8200), agent 8591 (doc: 8000). Override with PORT / AGENT_URL.
+ * Ports: runtime 8800 (doc: 8200), agent 8801 (doc: 8000). Override with PORT / AGENT_URL.
  * `support` resolves to the same agent so doc snippets with agentId="support" run verbatim.
  */
 // quickstart : copilot runtime
@@ -16,7 +16,7 @@ import { authApp } from "./auth-runtime"; // CHANGED: Authentication guide hook,
 import { createTranscriptionService } from "./lib/transcription-service"; // CHANGED: doc path src/lib/transcription-service.ts (generic /voice page); kept outside the Angular src tree
 
 const agentUrl =
-  process.env["AGENT_URL"] ?? "http://localhost:8591/default"; // CHANGED: Microsoft Agent Framework agent server, port 8591 (doc: 8000)
+  process.env["AGENT_URL"] ?? "http://localhost:8801/default"; // CHANGED: Microsoft Agent Framework agent server, port 8801 (doc: 8000)
 
 // quickstart : copilot runtime start
 const runtime = new CopilotRuntime({
@@ -29,9 +29,9 @@ const runtime = new CopilotRuntime({
     // page gives an agent that interrupts, so it gets the quickstart agent (FINDINGS.md).
     ticketing: new HttpAgent({ url: agentUrl }),
     // CHANGED: Sub-agents page agent (backend/agents/subagents_agent.py, mounted at /subagents).
-    subagents: new HttpAgent({ url: "http://localhost:8591/subagents" }),
+    subagents: new HttpAgent({ url: "http://localhost:8801/subagents" }),
     // CHANGED: Readables page agent (backend/agents/readables_agent.py, mounted at /readables).
-    readables: new HttpAgent({ url: "http://localhost:8591/readables" }),
+    readables: new HttpAgent({ url: "http://localhost:8801/readables" }),
   },
   // a2ui : enable a2ui middleware start
   a2ui: {},
@@ -39,7 +39,7 @@ const runtime = new CopilotRuntime({
 });
 // quickstart : copilot runtime end
 
-const port = Number(process.env["PORT"] ?? 8590); // CHANGED: runtime port 8590 (doc uses 8200; harness port)
+const port = Number(process.env["PORT"] ?? 8800); // CHANGED: runtime port 8800 (doc uses 8200; harness port)
 
 // quickstart : create copilot node listener start
 const copilotListener = createCopilotNodeListener({

@@ -53,14 +53,14 @@ export class ClfSlotsDemo {}
 
 // HARNESS: the Headless UI page's verbatim code fails `ng serve` compile with today's packages
 // (FINDINGS.md Headless UI entry) and took the whole app down; it is isolated in
-// frontend-headless/ (ng serve :4381) so the other pages can film. This route only forwards there.
+// frontend-headless/ (ng serve :4801) so the other pages can film. This route only forwards there.
 @Component({
   selector: 'app-clf-headless-ui-demo',
   template: ``,
 })
 export class ClfHeadlessUiDemo {
   constructor() {
-    if (typeof window !== 'undefined') window.location.replace('http://localhost:4381/clf-headless-ui/demo');
+    if (typeof window !== 'undefined') window.location.replace('http://localhost:4801/clf-headless-ui/demo');
   }
 }
 

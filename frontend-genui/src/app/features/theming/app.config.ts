@@ -7,7 +7,7 @@ import { provideGenerativeUI, standardUI } from "@copilotkit/angular/generative-
 
 export const appConfig: ApplicationConfig = { // ADDED: the snippet is a fragment
   providers: [
-    provideCopilotKit({ runtimeUrl: "http://localhost:8592/api/copilotkit" }), // ADDED: main page step 3 (runtime on 8592)
+    provideCopilotKit({ runtimeUrl: "http://localhost:8802/api/copilotkit" }), // ADDED: main page step 3 (runtime on 8802)
     provideGenerativeUI({
       ui: standardUI,
       theme: {

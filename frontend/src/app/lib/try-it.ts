@@ -55,7 +55,7 @@ export const TRY_IT: Record<string, TryItInfo> = {
   },
   'clf-headless-ui': {
     prompt: 'Hi! Tell me a one-line fun fact about the moon.',
-    steps: 'Type in the hand-written textarea and press Send (the demo runs in frontend-headless/ on :4381).',
+    steps: 'Type in the hand-written textarea and press Send (the demo runs in frontend-headless/ on :4801).',
     pass: 'the reply appears as an assistant article in the headless transcript.',
     fail: 'the page does not load (the isolated app failed to compile) or no reply appears.',
   },
@@ -159,7 +159,7 @@ export const TRY_IT: Record<string, TryItInfo> = {
     pass: 'the agent replies and the Inspector launcher sits in the bottom-left corner (the page CSS).',
     fail: 'no launcher, or it sits in the default corner.',
   },
-  // Components and surfaces pages (frontend-genui/, :4382).
+  // Components and surfaces pages (frontend-genui/, :4802).
   'gen-ui-components': {
     prompt: 'Show me a card with three quick facts about the Moon.',
     pass: 'a standard-catalog card with three Moon facts renders in the chat while the agent writes it.',

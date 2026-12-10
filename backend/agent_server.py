@@ -49,7 +49,7 @@ agent = Agent(  # doc
 )
 
 app = FastAPI(title="Microsoft Agent Framework - Quickstart")  # doc
-app.add_middleware(  # HARNESS: allow browser connection check from Angular dev server (localhost:4380)
+app.add_middleware(  # HARNESS: allow browser connection check from Angular dev server (localhost:4800)
     CORSMiddleware,
     allow_origins=["*"],
     allow_methods=["GET", "POST", "OPTIONS"],
@@ -72,5 +72,5 @@ async def health() -> dict[str, str]:
 
 
 if __name__ == "__main__":  # doc
-    # CHANGED: port 8591 (doc: 8000, QA-RULES §4); no reload (CI runs it in the background)
-    uvicorn.run("agent_server:app", host="0.0.0.0", port=int(os.environ.get("PORT", "8591")))
+    # CHANGED: port 8801 (doc: 8000, QA-RULES §4); no reload (CI runs it in the background)
+    uvicorn.run("agent_server:app", host="0.0.0.0", port=int(os.environ.get("PORT", "8801")))

@@ -4,7 +4,7 @@
   "private": true,
   "//": "HARNESS: Headless UI fails ng serve compile with today's packages (FINDINGS #N); isolated so other pages can film. Deps = Angular scaffold + the doc install line only (npm install @copilotkit/angular @angular/cdk @copilotkit/runtime), plus the @ag-ui/client override below.",
   "scripts": {
-    "start": "ng serve --port 4381"
+    "start": "ng serve --port 4801"
   },
   "dependencies": {
     "@angular/cdk": "^22.2.6",

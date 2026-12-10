@@ -39,7 +39,7 @@ export const routes: Routes = [
   { path: 'a2ui/demo', providers: a2uiConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.A2uiPageDemo) },
   { path: 'mcp-apps/demo', providers: mcpAppsConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.McpAppsDemo) },
   { path: 'open-generative-ui/demo', providers: openGenUiConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.OpenGenerativeUiDemo) },
-  // HARNESS: Components and surfaces pages: demos run in frontend-genui/ (:4382); these routes forward there.
+  // HARNESS: Components and surfaces pages: demos run in frontend-genui/ (:4802); these routes forward there.
   { path: 'gen-ui-components/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiDemoForward) },
   { path: 'gen-ui-surfaces/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiDemoForward) },
   { path: 'gen-ui-catalogs/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiDemoForward) },

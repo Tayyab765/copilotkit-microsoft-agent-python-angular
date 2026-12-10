@@ -33,15 +33,15 @@ import { DOC_SYNC_DATE, NAV } from '../lib/nav-config';
       <ui-panel heading="Architecture">
         <pre
           class="overflow-x-auto rounded-lg bg-slate-900 p-4 text-xs leading-relaxed text-slate-100"
-        ><code>Browser (Angular 22, ng serve on localhost:4380)
+        ><code>Browser (Angular 22, ng serve on localhost:4800)
   &#124;  &#64;copilotkit/angular — provideCopilotKit, copilot-chat, signal APIs
-  &#124;  POST http://localhost:8590/api/copilotkit
+  &#124;  POST http://localhost:8800/api/copilotkit
   v
-Copilot Runtime  ·  localhost:8590        &#8592; Node, frontend/server.ts
+Copilot Runtime  ·  localhost:8800        &#8802; Node, frontend/server.ts
   &#124;  agents: &#123; default, support, ... &#125; &#8594; new HttpAgent(&#123; url &#125;)
-  &#124;  POST http://localhost:8591/&lt;agent&gt;  &#8592; AG-UI over SSE
+  &#124;  POST http://localhost:8801/&lt;agent&gt;  &#8802; AG-UI over SSE
   v
-Microsoft Agent Framework  ·  localhost:8591   &#8592; Python / FastAPI, backend/agent_server.py
+Microsoft Agent Framework  ·  localhost:8801   &#8802; Python / FastAPI, backend/agent_server.py
   v
 OpenAI</code></pre>
 

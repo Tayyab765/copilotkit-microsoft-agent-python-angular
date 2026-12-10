@@ -25,8 +25,8 @@ import { WeatherCardComponent } from '../gen-ui-tool-rendering/weather-card.comp
 })
 export class VoiceChatComponent {
   constructor() {
-    // HARNESS: the generic /voice page's runtimeUrl="/api/copilotkit-voice", on the runtime server (8590, /voice mount)
-    inject(CopilotKit).updateRuntime({ runtimeUrl: 'http://localhost:8590/voice/api/copilotkit-voice' });
+    // HARNESS: the generic /voice page's runtimeUrl="/api/copilotkit-voice", on the runtime server (8800, /voice mount)
+    inject(CopilotKit).updateRuntime({ runtimeUrl: 'http://localhost:8800/voice/api/copilotkit-voice' });
     // voice : register a renderer start
     registerRenderToolCall({
       name: "getWeather",

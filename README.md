@@ -5,11 +5,11 @@ QA harness for https://docs.copilotkit.ai/angular/ms-agent-python. Every reachab
 ## Layout
 
 ```
-backend/            Microsoft Agent Framework agent server over AG-UI (FastAPI, 8591): agent_server.py, agents/ (Sub-agents, Readables)
-frontend/           Angular 22 app (ng serve, 4380), one route per doc page; Copilot Runtime frontend/server.ts (8590)
+backend/            Microsoft Agent Framework agent server over AG-UI (FastAPI, 8801): agent_server.py, agents/ (Sub-agents, Readables)
+frontend/           Angular 22 app (ng serve, 4800), one route per doc page; Copilot Runtime frontend/server.ts (8800)
 frontend/doc-verbatim/  doc snippets kept as published that don't compile, outside src/ so the other pages build
-frontend-headless/  the Headless UI page alone (ng serve, 4381): its code fails to compile (FINDINGS.md minor notes)
-frontend-genui/     the Components and surfaces pages (ng serve 4382, runtime 8592): @copilotkit/angular 0.7.0, one root provideGenerativeUI per page
+frontend-headless/  the Headless UI page alone (ng serve, 4801): its code fails to compile (FINDINGS.md minor notes)
+frontend-genui/     the Components and surfaces pages (ng serve 4802, runtime 8802): @copilotkit/angular 0.7.0, one root provideGenerativeUI per page
 autorecorder/       clip recorder (config/pages.config.ts, actions/); films only ✅ pages
 doc-snapshot/       docs snapshot used by the drift check
 assignment.json     per-page status, findings and clip links
@@ -20,5 +20,5 @@ start-all.sh        starts every server on the harness ports (never 3000 / 8000)
 
 1. `backend/.env`: `OPENAI_API_KEY=...`; for the Threads pages, `frontend/.env.intelligence`: `CPK_INTELLIGENCE_API_KEY=...` (see `.env.example`).
 2. `cd backend && uv sync`, `cd frontend && npm install`, `cd frontend-headless && npm install`, `cd frontend-genui && npm install`, then `bash start-all.sh`.
-3. Open http://localhost:4380 (doc routes) or http://localhost:4380/<route>/demo.
+3. Open http://localhost:4800 (doc routes) or http://localhost:4800/<route>/demo.
 4. Record: `cd autorecorder && npm ci && npx playwright install chromium`, then `npm run record -- --list` and `npm run record -- --<page-id>`.

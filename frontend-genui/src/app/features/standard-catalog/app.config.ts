@@ -9,7 +9,7 @@ import { appUI } from "./app-ui"; // ADDED: the page's "Replace a component" cat
 
 export const appConfig: ApplicationConfig = { // ADDED: the snippet is a fragment
   providers: [
-    provideCopilotKit({ runtimeUrl: "http://localhost:8592/api/copilotkit" }), // CHANGED: doc "/api/copilotkit" (relative; ng serve has no proxy, runtime on 8592)
+    provideCopilotKit({ runtimeUrl: "http://localhost:8802/api/copilotkit" }), // CHANGED: doc "/api/copilotkit" (relative; ng serve has no proxy, runtime on 8802)
     provideGenerativeUI({ ui: appUI }), // CHANGED: doc `ui: standardUI`; appUI = standardUI + the Card override (same page)
   ],
 }; // ADDED

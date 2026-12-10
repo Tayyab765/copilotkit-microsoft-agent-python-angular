@@ -91,23 +91,23 @@ export const PROJECT: ProjectConfig = {
   // The Angular doc tree sits one level deeper: https://docs.copilotkit.ai/angular/ms-agent-python/...
   docBaseUrl: 'https://docs.copilotkit.ai/angular/ms-agent-python',
 
-  // `ng serve` (4380) and the agent server (8591). Env-overridable, so a run can move off a busy port.
-  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:4380',
-  backendUrl: process.env.BACKEND_URL || 'http://localhost:8591',
+  // `ng serve` (4800) and the agent server (8801). Env-overridable, so a run can move off a busy port.
+  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:4800',
+  backendUrl: process.env.BACKEND_URL || 'http://localhost:8801',
   // backend/agent_server.py serves GET /health; the AG-UI endpoints are POST-only.
   backendHealthPath: '/health',
 
-  frontendStartCmd: './start-all.sh   (ng serve 4380, Copilot Runtime frontend/server.ts 8590)',
-  backendStartCmd: './start-all.sh   (agent server backend/agent_server.py on 8591)',
+  frontendStartCmd: './start-all.sh   (ng serve 4800, Copilot Runtime frontend/server.ts 8800)',
+  backendStartCmd: './start-all.sh   (agent server backend/agent_server.py on 8801)',
 
   // Demo routes are `<route>/demo`, per frontend/src/app/app.routes.ts.
   demoSuffix: '/demo',
 
   // Angular has no server route to host the runtime, so it runs as its own Node process
-  // (frontend/server.ts, 8590) and the browser posts across origins to it. The warm target is
+  // (frontend/server.ts, 8800) and the browser posts across origins to it. The warm target is
   // therefore an absolute URL: /info is a real GET that exercises the runtime's connection to
   // the agent server before the first prompt.
-  runtimeWarmPath: process.env.RUNTIME_URL || 'http://localhost:8590/api/copilotkit/info',
+  runtimeWarmPath: process.env.RUNTIME_URL || 'http://localhost:8800/api/copilotkit/info',
 };
 
 /** Absolute doc URL for a page's `docPath`. */
