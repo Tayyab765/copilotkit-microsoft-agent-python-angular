@@ -22,9 +22,9 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
   - **4800**: frontend (ng serve)
   - **4801**: ng serve for frontend-headless/ (Headless UI page only)
   - **4802**: ng serve for frontend-genui/ (Components and surfaces pages)
-  - **8802**: Copilot Runtime for frontend-genui/ (frontend-genui/server.ts, runtime 1.91)
   - **8800**: Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts
   - **8801**: agent server (backend/agent_server.py, Microsoft Agent Framework): /default, /subagents, /readables, /health
+  - **8802**: Copilot Runtime for frontend-genui/ (frontend-genui/server.ts, runtime 1.91)
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - Copied from openai-agents-python/angular: the guide pages' Angular code is the same on both doc trees; only the quickstart's backend step, Sub-agents and Readables (agent-app-context) differ.
 - Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8800); it binds the Python agent server (8801) with `HttpAgent`.
