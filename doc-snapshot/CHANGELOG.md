@@ -3,6 +3,10 @@
 What the CopilotKit Angular + Microsoft Agent Framework (Python) docs changed under this repo.
 Only pages that actually moved are recorded; a sync that finds everything unchanged writes nothing here at all.
 
+## 2026-12-11 (webmcp)
+
+- webmcp: HIGH code, structure (+152 / -75)
+
 ## 2026-12-07 (https://docs.copilotkit.ai/ms-agent-python/generative-ui/components, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/surfaces, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/catalogs, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/standard-catalog, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/state-and-actions, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/theming, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/transports, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/markdown-mode, https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/from-a2ui)
 
 - https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/theming: NEW new (+203 / -0)

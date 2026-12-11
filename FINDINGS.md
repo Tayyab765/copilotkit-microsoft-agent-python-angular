@@ -46,6 +46,7 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Components as Tools: no imports and no host component.
 - Human-in-the-loop: the page never says where `ApprovalToolsService` is provided.
 - WebMCP: `searchOrders` is never defined (TS2304).
+- WebMCP: "Expose every tool" (page rewritten 2026-12-11) shows the `webmcp: false` example as a React-style `useFrontendTool({...})` call on the Angular page; Angular has `registerFrontendTool`. `deleteOrder` is never defined.
 - Headless Interrupts: the `ticketing` agent is never shown or registered (the harness maps it to the quickstart agent).
 - MCP Apps, Open Generative UI, Catalogs, Standard catalog, Markdown mode, Adopt from A2UI: `runtimeUrl: "/api/copilotkit"` assumes a same-origin runtime the Angular setup doesn't have (Components and surfaces' own Angular step uses `http://localhost:8200/api/copilotkit`).
 - Threads Drawer, Headless Threads: the pages never say the list needs a CopilotKit Intelligence runtime or where its key goes.
