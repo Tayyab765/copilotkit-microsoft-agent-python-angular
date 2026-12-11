@@ -34,6 +34,12 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - **Doc:** "Now 'show me cheap running shoes' swaps the row"; the `ProductCard` of `shopUI` says "One product. Copy every value from a product of a tool result." No page shows a product tool.
 - **Result:** even on `/genui` (#4): "I can't access a shoe catalog in this chat. What's your budget, and where are you shopping?", and the row stays. With the products written into the prompt, the `featured` target renders the ProductGrid.
 
+### [Components and surfaces](https://docs.copilotkit.ai/ms-agent-python/generative-ui/components) (install step)
+**#6 The optional `npm install chart.js maplibre-gl lucide` breaks the install.**
+- **Doc:** "optional: `npm install chart.js maplibre-gl lucide`" (no versions).
+- **Error:** it installs lucide 1.88.0 and maplibre-gl 6.x, but `@copilotkit/angular` 0.7.0 declares `peerOptional lucide@"^0.525.0"` and `maplibre-gl@"^5.0.0"`; `npm install` / `npm ci` fail with ERESOLVE ("Conflicting peer dependency: lucide@0.525.0"). The CI run of 2026-12-11 failed at npm install for this reason.
+- **Harness:** `lucide@^0.525.0`, `maplibre-gl@^5.24.1` in `frontend-genui/package.json` (same decision as the Vue `maplibre-gl` pin).
+
 ## Minor notes
 
 - Quickstart: the "Connect the selected agent backend" step shows no Microsoft Agent Framework code; the linked Copilot Runtime guide has none either (the harness uses the MS Agent Framework quickstart's Python `main.py`).
@@ -53,6 +59,5 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Sub-agents: the "State streaming" link (`/angular/ms-agent-python/shared-state/streaming`) redirects to Shared State; there is no streaming page for Angular.
 - A2UI: the page says a catalog is required, but `productCatalog` is never defined, `fixedDefinitions` uses an undefined `dynamicString` and has no imports, and no Angular component is shown for any entry. Without a catalog A2UI stays off and the agent answers in text. ADDED: `productCatalog` (`features/a2ui/a2ui-catalog.ts`), built with `createAngularCatalog` from the page's `fixedDefinitions` with one minimal component per entry, `dynamicString = DynamicStringSchema`, `z` from the Zod 3 copy `@copilotkit/angular` uses (the app's Zod 4 schemas fail `A2UICatalogDefinitions`), and the page's provider mounted on the demo route (`features/a2ui/app.config.ts`).
 - Readables: the Python tab is an excerpt; `create_agent(chat_client)` is never called or served.
-- Components and surfaces: the optional `npm install chart.js maplibre-gl lucide` gets lucide 1.88.0 and maplibre-gl 6.21.0, outside `@copilotkit/angular` 0.7.0's peer ranges (`^0.525.0`, `^5.0.0`); `npm ls` marks both invalid (charts, maps and icons not exercised).
 - Surfaces: `Product` is never defined (`TS2304: Cannot find name 'Product'` under `ng serve`), and `./product-row.component` and `./shop-ui` are never shown (`shopUI` is on Catalogs). ADDED: `product.ts`, `product-row.component.ts`, Catalogs' `shop-ui.ts`.
 - State and actions: `CartStore` (`./cart.store`, `items()` / `addItem()`) is never shown. ADDED: a signal store.

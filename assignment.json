@@ -412,7 +412,8 @@
    "reachableVia": "Main Microsoft Agent Framework sidebar (docs.copilotkit.ai/ms-agent-python, frontend switcher on React), Generative UI > Declarative > Components and surfaces; Angular code in the page's Angular tab. Not in the /angular/ms-agent-python sidebar.",
    "status": "❌",
    "findings": [
-    4
+    4,
+    6
    ],
    "links": [],
    "notes": [
