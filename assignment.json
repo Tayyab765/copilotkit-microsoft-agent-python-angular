@@ -267,13 +267,13 @@
    "child": true,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     1
    ],
    "links": [],
    "notes": [
-    "Issue: Not Working (team QA doc, Guides (Angular))."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ]
   },
   {
@@ -410,14 +410,14 @@
    "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components",
    "reachable": "sidebar",
    "reachableVia": "Main Microsoft Agent Framework sidebar (docs.copilotkit.ai/ms-agent-python, frontend switcher on React), Generative UI > Declarative > Components and surfaces; Angular code in the page's Angular tab. Not in the /angular/ms-agent-python sidebar.",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4,
     6
    ],
    "links": [],
    "notes": [
-    "Issue: no Microsoft Agent Framework agent is given; the quickstart agent gets render_ui but never the guide (AG-UI context), so nothing renders (FINDINGS.md #4).",
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
     "Status from probes 2026-12-07 (not in the team QA doc): fails on the quickstart agent (/default); renders on the harness evidence agent /genui."
    ]
   },
@@ -430,15 +430,14 @@
    "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/surfaces",
    "reachable": "sidebar",
    "reachableVia": "Main Microsoft Agent Framework sidebar (docs.copilotkit.ai/ms-agent-python, frontend switcher on React), Generative UI > Declarative > Components and surfaces; Angular code in the page's Angular tab. Not in the /angular/ms-agent-python sidebar.",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4,
     5
    ],
    "links": [],
    "notes": [
-    "Issue: no Microsoft Agent Framework agent is given; the quickstart agent gets render_ui but never the guide (AG-UI context), so nothing renders (FINDINGS.md #4).",
-    "Issue: the page's example (\"show me cheap running shoes\") needs a product tool no page gives (FINDINGS.md #5).",
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
     "Status from probes 2026-12-07 (not in the team QA doc): fails on the quickstart agent (/default); renders on the harness evidence agent /genui."
    ]
   },
@@ -451,13 +450,13 @@
    "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/catalogs",
    "reachable": "sidebar",
    "reachableVia": "Main Microsoft Agent Framework sidebar (docs.copilotkit.ai/ms-agent-python, frontend switcher on React), Generative UI > Declarative > Components and surfaces; Angular code in the page's Angular tab. Not in the /angular/ms-agent-python sidebar.",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4
    ],
    "links": [],
    "notes": [
-    "Issue: no Microsoft Agent Framework agent is given; the quickstart agent gets render_ui but never the guide (AG-UI context), so nothing renders (FINDINGS.md #4).",
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
     "Status from probes 2026-12-07 (not in the team QA doc): fails on the quickstart agent (/default); renders on the harness evidence agent /genui."
    ]
   },
@@ -470,13 +469,13 @@
    "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/standard-catalog",
    "reachable": "sidebar",
    "reachableVia": "Main Microsoft Agent Framework sidebar (docs.copilotkit.ai/ms-agent-python, frontend switcher on React), Generative UI > Declarative > Components and surfaces; Angular code in the page's Angular tab. Not in the /angular/ms-agent-python sidebar.",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4
    ],
    "links": [],
    "notes": [
-    "Issue: no Microsoft Agent Framework agent is given; the quickstart agent gets render_ui but never the guide (AG-UI context), so nothing renders (FINDINGS.md #4).",
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
     "Status from probes 2026-12-07 (not in the team QA doc): fails on the quickstart agent (/default); renders on the harness evidence agent /genui."
    ]
   },
@@ -489,13 +488,13 @@
    "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/state-and-actions",
    "reachable": "sidebar",
    "reachableVia": "Main Microsoft Agent Framework sidebar (docs.copilotkit.ai/ms-agent-python, frontend switcher on React), Generative UI > Declarative > Components and surfaces; Angular code in the page's Angular tab. Not in the /angular/ms-agent-python sidebar.",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4
    ],
    "links": [],
    "notes": [
-    "Issue: no Microsoft Agent Framework agent is given; the quickstart agent gets render_ui but never the guide (AG-UI context), so nothing renders (FINDINGS.md #4).",
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
     "Status from probes 2026-12-07 (not in the team QA doc): fails on the quickstart agent (/default); renders on the harness evidence agent /genui."
    ]
   },
@@ -508,13 +507,13 @@
    "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/theming",
    "reachable": "sidebar",
    "reachableVia": "Main Microsoft Agent Framework sidebar (docs.copilotkit.ai/ms-agent-python, frontend switcher on React), Generative UI > Declarative > Components and surfaces; Angular code in the page's Angular tab. Not in the /angular/ms-agent-python sidebar.",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4
    ],
    "links": [],
    "notes": [
-    "Issue: no Microsoft Agent Framework agent is given; the quickstart agent gets render_ui but never the guide (AG-UI context), so nothing renders (FINDINGS.md #4).",
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
     "Status from probes 2026-12-07 (not in the team QA doc): fails on the quickstart agent (/default); renders on the harness evidence agent /genui."
    ]
   },
@@ -527,13 +526,13 @@
    "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/transports",
    "reachable": "sidebar",
    "reachableVia": "Main Microsoft Agent Framework sidebar (docs.copilotkit.ai/ms-agent-python, frontend switcher on React), Generative UI > Declarative > Components and surfaces; Angular code in the page's Angular tab. Not in the /angular/ms-agent-python sidebar.",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4
    ],
    "links": [],
    "notes": [
-    "Issue: no Microsoft Agent Framework agent is given; the quickstart agent gets render_ui but never the guide (AG-UI context), so nothing renders (FINDINGS.md #4).",
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
     "Status from probes 2026-12-07 (not in the team QA doc): fails on the quickstart agent (/default); renders on the harness evidence agent /genui."
    ]
   },
@@ -546,13 +545,13 @@
    "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/markdown-mode",
    "reachable": "sidebar",
    "reachableVia": "Main Microsoft Agent Framework sidebar (docs.copilotkit.ai/ms-agent-python, frontend switcher on React), Generative UI > Declarative > Components and surfaces; Angular code in the page's Angular tab. Not in the /angular/ms-agent-python sidebar.",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4
    ],
    "links": [],
    "notes": [
-    "Issue: no Microsoft Agent Framework agent is given; the quickstart agent gets render_ui but never the guide (AG-UI context), so nothing renders (FINDINGS.md #4).",
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
     "Status from probes 2026-12-07 (not in the team QA doc): fails on the quickstart agent (/default); renders on the harness evidence agent /genui."
    ]
   },
@@ -565,13 +564,13 @@
    "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/from-a2ui",
    "reachable": "sidebar",
    "reachableVia": "Main Microsoft Agent Framework sidebar (docs.copilotkit.ai/ms-agent-python, frontend switcher on React), Generative UI > Declarative > Components and surfaces; Angular code in the page's Angular tab. Not in the /angular/ms-agent-python sidebar.",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4
    ],
    "links": [],
    "notes": [
-    "Issue: no Microsoft Agent Framework agent is given; the quickstart agent gets render_ui but never the guide (AG-UI context), so nothing renders (FINDINGS.md #4).",
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
     "Status from probes 2026-12-07 (not in the team QA doc): fails on the quickstart agent (/default); renders on the harness evidence agent /genui."
    ]
   }
