@@ -181,9 +181,9 @@ export const TRY_IT: Record<string, TryItInfo> = {
     fail: GENUI_FAIL,
   },
   'gen-ui-state-actions': {
-    prompt: 'Show me a ProductCard for product id tee named Classic Tee, with the add to cart action, so I can add it to my cart.',
+    prompt: 'Show me a product card for the Trail Runner shoe, product id trail-runner.',
     steps: 'Click "Add to cart" on the card.',
-    pass: 'the page’s cart shows tee × 1 (addToCart ran, no message to the agent) and the card shows "In cart: 1".',
+    pass: 'the page’s cart shows trail-runner × 1 (addToCart ran, no message to the agent) and the card shows "In cart: 1".',
     fail: GENUI_FAIL,
   },
   'gen-ui-theming': {

@@ -452,7 +452,7 @@ export const PAGES = definePages([
       { filePath: 'frontend-genui/src/app/features/state-and-actions/cart-state.component.ts', startLine: 1, endLine: 29 },
       { filePath: 'frontend-genui/src/app/features/state-and-actions/cart-actions.component.ts', startLine: 1, endLine: 22 },
     ],
-    prompt: 'Show me a ProductCard for product id tee named Classic Tee, with the add to cart action, so I can add it to my cart.',
+    prompt: 'Show me a product card for the Trail Runner shoe, product id trail-runner.',
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
