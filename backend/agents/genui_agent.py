@@ -1,9 +1,9 @@
-# ADDED (evidence only, FINDINGS.md Components and surfaces): the Components and surfaces pages give no Microsoft
-# Agent Framework agent. They say "Your agent must pass the run's tools and context to its model, as in step 2" and
-# show only a TanStack BuiltInAgent (and CopilotKitMiddleware for LangChain). The quickstart agent (/default) gets
-# the render_ui tool but drops the AG-UI context that holds the render_ui guide. This agent is the Readables page's
-# ContextAwareAgent (context entries -> a system message, agents/readables_agent.py, verbatim) with the system prompt
-# of the page's step-2 agent. The demos run on /default; this endpoint (/genui) is used only to show what was missing.
+# ADDED (FINDINGS.md #4): the agent for the Components and surfaces pages (generative-ui/components and its sub-pages).
+# The pages say "Already have CopilotKit running? Do step 3 only ... Your agent must pass the run's tools and context to
+# its model, as in step 2", but give no Microsoft Agent Framework agent. The quickstart agent (/default) gets the
+# render_ui tool but not the context entry that holds the render_ui guide, so nothing renders.
+# FIX: the Readables page's ContextAwareAgent (agents/readables_agent.py, verbatim: context entries -> a system
+# message) with the system prompt of the page's step-2 agent. Served at /genui (agent_server.py).
 from agent_framework import Agent, BaseChatClient
 from agent_framework_ag_ui import AgentFrameworkAgent
 
@@ -19,7 +19,7 @@ def create_genui_agent(chat_client: BaseChatClient) -> AgentFrameworkAgent:
     )
     return ContextAwareAgent(
         agent=base_agent,
-        name="GenerativeUIEvidenceAgent",
-        description="Quickstart agent plus the run's context entries and the page's system prompt.",
+        name="GenerativeUIComponentsAgent",
+        description="Assistant that passes the run's context entries (the render_ui guide) to its model.",
         require_confirmation=False,
     )
