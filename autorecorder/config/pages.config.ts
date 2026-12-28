@@ -206,6 +206,7 @@ export const PAGES = definePages([
       { filePath: 'frontend/src/app/features/a2ui/a2ui-definitions.ts', startLine: 1, endLine: 22 },
       { filePath: 'frontend/src/app/features/a2ui/a2ui-catalog.ts', startLine: 1, endLine: 89 },
       { filePath: 'frontend/doc-verbatim/a2ui/a2ui-catalog.ts', startLine: 1, endLine: 14 },
+      { filePath: 'backend/agent_server.py', startLine: 60, endLine: 70 },
     ],
     prompt: 'Show me a flight from SFO to JFK on United for $320 using one of your catalog components.',
     waitAfterPromptMs: 3000,

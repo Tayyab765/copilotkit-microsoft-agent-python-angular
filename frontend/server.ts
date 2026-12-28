@@ -32,6 +32,8 @@ const runtime = new CopilotRuntime({
     subagents: new HttpAgent({ url: "http://localhost:8801/subagents" }),
     // CHANGED: Readables page agent (backend/agents/readables_agent.py, mounted at /readables).
     readables: new HttpAgent({ url: "http://localhost:8801/readables" }),
+    // ADDED: A2UI page agent: gets the catalog schema from the run's context (backend/agent_server.py, /a2ui).
+    a2ui: new HttpAgent({ url: "http://localhost:8801/a2ui" }),
   },
   // a2ui : enable a2ui middleware start
   a2ui: {},

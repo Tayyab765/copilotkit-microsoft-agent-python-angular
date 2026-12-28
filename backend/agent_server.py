@@ -63,6 +63,9 @@ app.add_middleware(  # HARNESS: allow browser connection check from Angular dev 
 add_agent_framework_fastapi_endpoint(app=app, agent=agent, path="/default", single_user=True)
 add_agent_framework_fastapi_endpoint(app=app, agent=create_subagents_agent(chat_client), path="/subagents", single_user=True)  # CHANGED: Sub-agents page
 add_agent_framework_fastapi_endpoint(app=app, agent=create_readables_agent(chat_client), path="/readables", single_user=True)  # CHANGED: Readables page
+# ADDED: A2UI page. CopilotKit sends the catalog schema in the run's context, which the quickstart agent never passes
+# to its model (FINDINGS.md, A2UI). The Readables page's ContextAwareAgent (agents/readables_agent.py) does.
+add_agent_framework_fastapi_endpoint(app=app, agent=create_readables_agent(chat_client), path="/a2ui", single_user=True)
 add_agent_framework_fastapi_endpoint(app=app, agent=create_genui_agent(chat_client), path="/genui", single_user=True)  # ADDED: Components and surfaces pages (frontend-genui/server.ts)
 
 
