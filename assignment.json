@@ -278,15 +278,14 @@
    "child": true,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     1
    ],
    "links": [],
    "notes": [
-    "Issue: the agent never sees the app context; the page shows no backend step for it.",
     "Team doc (2026-12-20): ✅ Working (was ❌).",
-    "Probes 2026-12-28: 0 of 2 pass (doc unchanged, verbatim code). Was ✅: new break."
+    "Minor (owner, 2026-12-28): the quickstart agent never sees the app context; ADDED: the chat uses the Readables page's agent, which passes it to its model (#1). Probes 2026-12-28: 3 of 3 pass."
    ]
   },
   {

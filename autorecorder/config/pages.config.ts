@@ -259,7 +259,11 @@ export const PAGES = definePages([
     ideFile: 'frontend/src/app/features/shared-state/account-context.component.ts',
     startLine: 1,
     endLine: 27,
-    extraTabs: [{ filePath: 'frontend/src/app/features/shared-state/selection-context.component.ts', startLine: 1, endLine: 19 }],
+    extraTabs: [
+      { filePath: 'frontend/src/app/features/shared-state/selection-context.component.ts', startLine: 1, endLine: 19 },
+      { filePath: 'frontend/src/app/features/shared-state/agent-readonly-chat.component.ts', startLine: 1, endLine: 28 },
+      { filePath: 'backend/agents/readables_agent.py', startLine: 1, endLine: 75 },
+    ],
     prompt: 'What is my name and timezone, and which record is selected?',
   },
   {
