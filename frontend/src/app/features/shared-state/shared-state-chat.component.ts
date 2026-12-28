@@ -1,7 +1,9 @@
 // shared state : shared state chat start
 /**
- * HARNESS: Shared State demo host. The page's WorkspaceComponent (verbatim) beside one chat on the
- * same "default" agent (the page says to scope the store to the chat's agent id, shows no chat).
+ * HARNESS: Shared State demo host. The page's WorkspaceComponent (verbatim but for the agent id) beside one chat on the
+ * same agent (the page says to scope the store to the chat's agent id, shows no chat).
+ * ADDED: agent "shared-state", which declares a state_schema and so sees agent.setState; the quickstart
+ * agent does not (FINDINGS.md #7, backend/agents/shared_state_agent.py).
  * https://docs.copilotkit.ai/angular/ms-agent-python/shared-state
  */
 
@@ -19,7 +21,7 @@ import { WorkspaceComponent } from './workspace.component';
         <app-workspace />
       </div>
       <div style="flex: 1; min-width: 0">
-        <copilot-chat />
+        <copilot-chat agentId="shared-state" />
       </div>
     </div>
   `,

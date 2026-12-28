@@ -1,4 +1,4 @@
-// src/app/workspace.component.ts on the page ("Read agent state"), verbatim.
+// src/app/workspace.component.ts on the page ("Read agent state"), verbatim except the CHANGED agent id.
 // https://docs.copilotkit.ai/angular/ms-agent-python/shared-state
 import { Component, computed } from "@angular/core";
 import { injectAgentStore } from "@copilotkit/angular";
@@ -28,7 +28,7 @@ const EMPTY_STATE: WorkspaceState = {
   `,
 })
 export class WorkspaceComponent {
-  readonly store = injectAgentStore("default");
+  readonly store = injectAgentStore("shared-state"); // CHANGED: doc says "default"; this page's agent (FINDINGS.md #7)
   readonly state = computed(
     () => (this.store().state() as WorkspaceState | undefined) ?? EMPTY_STATE,
   );

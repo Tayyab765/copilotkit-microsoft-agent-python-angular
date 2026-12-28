@@ -259,14 +259,13 @@
    "child": true,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     7
    ],
    "notes": [
-    "Issue: after Mark high priority the agent says it sees no priority; the page shows no backend step for reading state.",
     "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular).",
-    "Probes 2026-12-28: 0 of 2 pass (doc unchanged, verbatim code). Was ✅: new break."
+    "Minor (owner, 2026-12-28): the page omits the backend step (state_schema) that lets the agent see agent.setState; ADDED an agent that has it (#7). 3 of 3 runs pass, 2026-12-28."
    ],
    "links": []
   },

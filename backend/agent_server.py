@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware  # HARNESS: allow Introductio
 
 from agents.readables_agent import create_agent as create_readables_agent  # CHANGED: Readables page agent (verbatim file)
 from agents.subagents_agent import create_subagents_agent  # CHANGED: Sub-agents page agent (verbatim file)
+from agents.shared_state_agent import create_shared_state_agent  # ADDED: Shared State page agent (FINDINGS.md #7)
 from agents.genui_agent import create_genui_agent  # ADDED: agent for the Components and surfaces pages (FINDINGS.md #4)
 
 load_dotenv()  # doc
@@ -66,6 +67,7 @@ add_agent_framework_fastapi_endpoint(app=app, agent=create_readables_agent(chat_
 # ADDED: A2UI page. CopilotKit sends the catalog schema in the run's context, which the quickstart agent never passes
 # to its model (FINDINGS.md, A2UI). The Readables page's ContextAwareAgent (agents/readables_agent.py) does.
 add_agent_framework_fastapi_endpoint(app=app, agent=create_readables_agent(chat_client), path="/a2ui", single_user=True)
+add_agent_framework_fastapi_endpoint(app=app, agent=create_shared_state_agent(chat_client), path="/shared-state", single_user=True)  # ADDED: Shared State page (state_schema)
 add_agent_framework_fastapi_endpoint(app=app, agent=create_genui_agent(chat_client), path="/genui", single_user=True)  # ADDED: Components and surfaces pages (frontend-genui/server.ts)
 
 
