@@ -1,7 +1,5 @@
 /**
  * HARNESS: Agent Read-Only Context demo host. The page's two components (verbatim) beside one chat.
- * ADDED: agentId="readables", the Readables page's agent, which passes the app context to its model; the
- * quickstart agent drops it (FINDINGS.md #1).
  * https://docs.copilotkit.ai/angular/ms-agent-python/shared-state/agent-readonly
  */
 import { Component } from '@angular/core';
@@ -20,7 +18,7 @@ import { SelectionContextComponent } from './selection-context.component';
         <app-selection-context />
       </div>
       <div style="flex: 1; min-width: 0">
-        <copilot-chat agentId="readables" />
+        <copilot-chat />
       </div>
     </div>
   `,

@@ -6,10 +6,28 @@ Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.93.2 (`@copilotkit/c
 
 ## Dev blockers (seen with `ng serve` and normal use of the page)
 
+### [Agent Read-Only Context](https://docs.copilotkit.ai/angular/ms-agent-python/shared-state/agent-readonly)
+**#1 The agent does not use the read-only context.**
+- **Doc:** "Use agent context when the application owns a value and the agent only reads it" (`connectAgentContext`, `CopilotKitAgentContext`). No backend step is shown.
+- **Result:** the run carries both entries (Ada / Europe/London, record-42), but the quickstart agent answers "I can't determine your name, timezone, or which record is selected" (probes 2026-12-28: 0 of 2 pass). `agent-framework-ag-ui` 1.9.0 hands AG-UI context only to its A2UI runner, never to the model.
+- **Confirmed by harness:** the same page sent to the Readables page's `ContextAwareAgent` (`/readables`) answers "Your name is Ada, your timezone is Europe/London, and record-42 is selected." The page does not mention or link that agent.
+
+### [Shared State](https://docs.copilotkit.ai/angular/ms-agent-python/shared-state)
+**#7 The agent never sees the state written with `agent.setState`.**
+- **Doc:** "Click **Mark high priority**, then ask the agent for the current priority. It answers "high"."
+- **Result:** the panel shows "Priority: high" and the run carries `state: {"priority":"high"}`, but the agent answers "I don't see a priority setting in this conversation" (probes 2026-12-28: 0 of 2 pass). `agent-framework-ag-ui` 1.9.0 gives state to the model only when the agent has a `state_schema`; the page shows no backend code and never says so.
+
 ### [Tool Call Rendering](https://docs.copilotkit.ai/angular/ms-agent-python/generative-ui/tool-rendering)
 **#8 The weather card shows the app's HTML: `/api/weather` is never provided.**
 - **Doc:** the handler calls ``fetch(`/api/weather?city=...`)``; "The weather card shows "Loading weather for Paris", then the city and the tool result."
 - **Result:** the card renders "Paris" followed by `<!doctype html> <html lang="en"> ...` (the dev server's `index.html`), and the agent says "the weather service returned an error page" (probes 2026-12-28: 0 of 2 pass). The page never says the reader must build this endpoint. The server-side variant (`registerRenderToolCall`) has no Microsoft Agent Framework `getWeather` tool either.
+
+### [A2UI](https://docs.copilotkit.ai/angular/ms-agent-python/generative-ui/a2ui)
+**#9 The agent never gets the catalog schema, so its UI is rejected.**
+- **Doc:** "By default, CopilotKit includes the catalog schema in agent context." and "The chat renders that component from your catalog."
+- **Error:** "Couldn't generate the UI" in the chat on every run; `render_a2ui` returns `a2ui_render_failed`, e.g. `Component type 'FlightCard' is not in the catalog`, `Component 'Card' (index 0) is missing required prop 'child'`. After retries a plain Card sometimes appears, never the page's Airport / AirlineBadge / PriceTag (probes 2026-12-28: 0 of 2 pass).
+- **Cause:** the schema is sent in the run's context, which the quickstart agent does not pass to its model (as in #1). The page shows no Microsoft Agent Framework step.
+- **Confirmed by harness:** sent to the Readables page's `ContextAwareAgent`, the page's flight components render with no error (2 of 2).
 
 ### [Pausing the Agent for Input](https://docs.copilotkit.ai/angular/ms-agent-python/human-in-the-loop/useInterrupt)
 **#10 No agent that pauses is shown, so the interrupt UI never appears.**
@@ -68,9 +86,6 @@ Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.93.2 (`@copilotkit/c
 - MCP Apps, Open Generative UI, Catalogs, Standard catalog, Markdown mode, Adopt from A2UI: `runtimeUrl: "/api/copilotkit"` assumes a same-origin runtime the Angular setup doesn't have (Components and surfaces' own Angular step uses `http://localhost:8200/api/copilotkit`).
 - Threads Drawer, Headless Threads: the pages never say the list needs a CopilotKit Intelligence runtime or where its key goes.
 - Sub-agents: the "State streaming" link (`/angular/ms-agent-python/shared-state/streaming`) redirects to Shared State; there is no streaming page for Angular.
-- #1 Agent Read-Only Context: the page shows no backend step, and the quickstart agent never passes the run's context to its model ("I can't determine your name, timezone, or which record is selected"; `agent-framework-ag-ui` 1.9.0 hands context only to its A2UI runner). ADDED: the page's chat uses the Readables page's `ContextAwareAgent` (`agentId="readables"`); the agent then names Ada, Europe/London and record-42 (probes 2026-12-28: 3 of 3). For the docs: say so, or link that agent.
-- #7 Shared State: the page says the agent answers "high" after **Mark high priority**, but shows no backend step; the quickstart agent answers "I don't see a priority setting in this conversation". The React page (https://docs.copilotkit.ai/ms-agent-python/shared-state) has the missing step: "Pass a `state_schema` to `AgentFrameworkAgent` ... Without a `state_schema`, the agent never sees those writes." ADDED: an agent with a `state_schema` for the page's `WorkspaceState` (`backend/agents/shared_state_agent.py`); CHANGED: the store's agent id. The agent then answers "high" (3 of 3 runs, 2026-12-28). For the docs: add that step to the Angular page.
-- #9 A2UI: the page says the catalog schema is in the agent context "by default", but the quickstart agent never passes context to its model, so it guesses the schema and the chat shows "Couldn't generate the UI" (`Component type 'FlightCard' is not in the catalog`). ADDED: the page runs on the Readables page's `ContextAwareAgent` (`/a2ui` in `backend/agent_server.py`), which passes the schema on; the flight card then renders (probes 2026-12-28: 3 of 3). For the docs: say so, or link that agent.
 - A2UI: the page says a catalog is required, but `productCatalog` is never defined, `fixedDefinitions` uses an undefined `dynamicString` and has no imports, and no Angular component is shown for any entry. ADDED: `productCatalog` (`features/a2ui/a2ui-catalog.ts`), built with `createAngularCatalog` from the page's `fixedDefinitions` with one minimal component per entry, `dynamicString = DynamicStringSchema`, `z` from the Zod 3 copy `@copilotkit/angular` uses (the app's Zod 4 schemas fail `A2UICatalogDefinitions`), and the page's provider (`features/a2ui/app.config.ts`) applied at the app root on the demo URL (`src/main.ts`).
 - Readables: the Python tab is an excerpt; `create_agent(chat_client)` is never called or served.
 - Surfaces: `Product` is never defined (`TS2304: Cannot find name 'Product'` under `ng serve`), and `./product-row.component` and `./shop-ui` are never shown (`shopUI` is on Catalogs). ADDED: `product.ts`, `product-row.component.ts`, Catalogs' `shop-ui.ts`.

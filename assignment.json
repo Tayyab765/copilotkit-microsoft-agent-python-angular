@@ -211,13 +211,14 @@
    "child": true,
    "docPath": "generative-ui/a2ui",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     9
    ],
    "notes": [
+    "Issue: \"Couldn't generate the UI\" on every run; the agent never gets the catalog schema.",
     "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular).",
-    "Minor (owner, 2026-12-28): the quickstart agent never gets the catalog schema; ADDED an agent that passes the run's context to its model (#9). Probes 2026-12-28: 3 of 3 pass."
+    "Probes 2026-12-28: 0 of 2 pass (doc unchanged, verbatim code). Was ✅: new break."
    ],
    "links": []
   },
@@ -259,13 +260,14 @@
    "child": true,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     7
    ],
    "notes": [
+    "Issue: after Mark high priority the agent says it sees no priority; the page shows no backend step for reading state.",
     "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular).",
-    "Minor (owner, 2026-12-28): the page omits the backend step (state_schema) that lets the agent see agent.setState; ADDED an agent that has it (#7). 3 of 3 runs pass, 2026-12-28."
+    "Probes 2026-12-28: 0 of 2 pass (doc unchanged, verbatim code). Was ✅: new break."
    ],
    "links": []
   },
@@ -277,14 +279,15 @@
    "child": true,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     1
    ],
    "links": [],
    "notes": [
+    "Issue: the agent never sees the app context; the page shows no backend step for it.",
     "Team doc (2026-12-20): ✅ Working (was ❌).",
-    "Minor (owner, 2026-12-28): the quickstart agent never sees the app context; ADDED: the chat uses the Readables page's agent, which passes it to its model (#1). Probes 2026-12-28: 3 of 3 pass."
+    "Probes 2026-12-28: 0 of 2 pass (doc unchanged, verbatim code). Was ✅: new break."
    ]
   },
   {

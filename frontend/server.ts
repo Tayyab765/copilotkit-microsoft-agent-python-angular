@@ -32,10 +32,6 @@ const runtime = new CopilotRuntime({
     subagents: new HttpAgent({ url: "http://localhost:8801/subagents" }),
     // CHANGED: Readables page agent (backend/agents/readables_agent.py, mounted at /readables).
     readables: new HttpAgent({ url: "http://localhost:8801/readables" }),
-    // ADDED: A2UI page agent: gets the catalog schema from the run's context (backend/agent_server.py, /a2ui).
-    a2ui: new HttpAgent({ url: "http://localhost:8801/a2ui" }),
-    // ADDED: Shared State page agent: declares a state_schema, so it sees agent.setState (backend/agents/shared_state_agent.py).
-    "shared-state": new HttpAgent({ url: "http://localhost:8801/shared-state" }),
   },
   // a2ui : enable a2ui middleware start
   a2ui: {},

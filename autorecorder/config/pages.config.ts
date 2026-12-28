@@ -206,7 +206,6 @@ export const PAGES = definePages([
       { filePath: 'frontend/src/app/features/a2ui/a2ui-definitions.ts', startLine: 1, endLine: 22 },
       { filePath: 'frontend/src/app/features/a2ui/a2ui-catalog.ts', startLine: 1, endLine: 89 },
       { filePath: 'frontend/doc-verbatim/a2ui/a2ui-catalog.ts', startLine: 1, endLine: 14 },
-      { filePath: 'backend/agent_server.py', startLine: 61, endLine: 71 },
     ],
     prompt: 'Show me a flight from SFO to JFK on United for $320 using one of your catalog components.',
     waitAfterPromptMs: 3000,
@@ -247,10 +246,7 @@ export const PAGES = definePages([
     ideFile: 'frontend/src/app/features/shared-state/workspace.component.ts',
     startLine: 1,
     endLine: 41,
-    extraTabs: [
-      { filePath: 'frontend/src/app/features/shared-state/shared-state-chat.component.ts', startLine: 1, endLine: 30 },
-      { filePath: 'backend/agents/shared_state_agent.py', startLine: 1, endLine: 27 },
-    ],
+    extraTabs: [{ filePath: 'frontend/src/app/features/shared-state/shared-state-chat.component.ts', startLine: 1, endLine: 29 }, AGENT],
     prompt: 'What is the priority set to right now?',
   },
   {
@@ -262,11 +258,7 @@ export const PAGES = definePages([
     ideFile: 'frontend/src/app/features/shared-state/account-context.component.ts',
     startLine: 1,
     endLine: 27,
-    extraTabs: [
-      { filePath: 'frontend/src/app/features/shared-state/selection-context.component.ts', startLine: 1, endLine: 19 },
-      { filePath: 'frontend/src/app/features/shared-state/agent-readonly-chat.component.ts', startLine: 1, endLine: 28 },
-      { filePath: 'backend/agents/readables_agent.py', startLine: 1, endLine: 75 },
-    ],
+    extraTabs: [{ filePath: 'frontend/src/app/features/shared-state/selection-context.component.ts', startLine: 1, endLine: 19 }],
     prompt: 'What is my name and timezone, and which record is selected?',
   },
   {
