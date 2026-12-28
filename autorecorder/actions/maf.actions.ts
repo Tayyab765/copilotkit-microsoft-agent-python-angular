@@ -306,16 +306,28 @@ export const runToolRenderingAction: PageActionHandler = async (page, config, _r
   finish(ctx, broken ? `The weather card's tool result is not weather: "${result.slice(0, 100)}" (/api/weather is never provided by the page, so fetch gets the app's index.html).` : undefined);
 };
 
-/** A2UI: ask for a catalog component; A2UI stays off without the never-defined catalog. */
+/**
+ * A2UI: "The chat renders that component from your catalog." A component of the page's catalog must be on
+ * screen with no failed render: the "Couldn't generate the UI" box and the building skeleton use the same
+ * copilot-a2ui-* elements as a real surface, so finding one of those proves nothing.
+ */
 export const runA2uiAction: PageActionHandler = async (page, config, _root, ctx) => {
   const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
-  await settle(page, msgCount, ctx);
-  const surface = page.locator('copilot-a2ui-surface, copilot-a2ui-activity-renderer, copilot-a2ui-tool-renderer');
-  const rendered = await surface.first().waitFor({ state: 'visible', timeout: 8000 }).then(() => true).catch(() => false);
+  await settle(page, msgCount, ctx, 5000);
+  const component = page.locator('app-a2ui-card, app-a2ui-title, app-a2ui-airport, app-a2ui-airline-badge, app-a2ui-price-tag');
+  const rendered = await component.first().waitFor({ state: 'visible', timeout: 8000 }).then(() => true).catch(() => false);
+  const failed = await page.getByText("Couldn't generate the UI").count();
   const reply = await lastReply(page);
   if (reply) await glideTo(page, lastMessage(page), 2500);
   await sleep(1500);
-  finish(ctx, rendered ? undefined : `No A2UI surface rendered, the agent answered in text: "${reply.slice(0, 120)}". The page's productCatalog is never defined, and without a catalog "A2UI stays off".`);
+  finish(
+    ctx,
+    failed
+      ? `"Couldn't generate the UI" shown ${failed} time(s) (catalog component rendered: ${rendered ? 'yes' : 'no'}): the agent sent A2UI that is not in the catalog's schema.`
+      : rendered
+        ? undefined
+        : `No component of the page's catalog rendered: "${reply.slice(0, 120)}".`,
+  );
 };
 
 /** MCP Apps: provideMCPApps() alone; the page gives no MCP server, so no app resource can come back. */

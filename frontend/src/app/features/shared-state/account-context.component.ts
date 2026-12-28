@@ -1,15 +1,10 @@
-// shared state : send read-only application context start
-/**
- * "Send read-only application context", verbatim. The accessor form keeps the
- * signal reads reactive, so changing the timezone re-registers the context.
- * https://docs.copilotkit.ai/angular/ms-agent-python/shared-state/agent-readonly
- */
-
-import { Component, signal } from '@angular/core';
-import { connectAgentContext } from '@copilotkit/angular';
+// src/app/account-context.component.ts on the page ("Send read-only application context"), verbatim.
+// https://docs.copilotkit.ai/angular/ms-agent-python/shared-state/agent-readonly
+import { Component, signal } from "@angular/core";
+import { connectAgentContext } from "@copilotkit/angular";
 
 @Component({
-  selector: 'app-account-context',
+  selector: "app-account-context",
   template: `
     <button type="button" (click)="timezone.set('Europe/London')">
       Use London time
@@ -17,12 +12,12 @@ import { connectAgentContext } from '@copilotkit/angular';
   `,
 })
 export class AccountContextComponent {
-  readonly userName = signal('Ada');
-  readonly timezone = signal('America/Los_Angeles');
+  readonly userName = signal("Ada");
+  readonly timezone = signal("America/Los_Angeles");
 
   constructor() {
     connectAgentContext(() => ({
-      description: 'Current account and timezone',
+      description: "Current account and timezone",
       value: JSON.stringify({
         userName: this.userName(),
         timezone: this.timezone(),
@@ -30,4 +25,3 @@ export class AccountContextComponent {
     }));
   }
 }
-// shared state : send read-only application context end

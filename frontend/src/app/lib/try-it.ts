@@ -87,7 +87,7 @@ export const TRY_IT: Record<string, TryItInfo> = {
   a2ui: {
     prompt: 'Show me a flight from SFO to JFK on United for $320 using one of your catalog components.',
     pass: 'an A2UI surface renders a catalog component in the chat.',
-    fail: 'a text answer only: A2UI stays off without a catalog (FINDINGS.md minor notes).',
+    fail: '"Couldn’t generate the UI" in the chat: the agent never gets the catalog schema (FINDINGS.md #9).',
   },
   'mcp-apps': {
     prompt: 'Open an interactive app from your MCP server for me.',

@@ -4,14 +4,14 @@
  "repo": "copilotkit-microsoft-agent-python-angular",
  "docBase": "https://docs.copilotkit.ai/angular/ms-agent-python/",
  "versions": {
-  "@copilotkit/angular": "0.6.0",
-  "@copilotkit/runtime": "1.85.0",
-  "@copilotkit/core": "1.85.0",
-  "@ag-ui/client": "1.0.4",
-  "@angular/core": "22.1.4",
-  "agent-framework-ag-ui": "1.8.1",
-  "agent-framework-core": "1.26.0",
-  "agent-framework-openai": "1.18.2"
+  "@copilotkit/angular": "0.7.0",
+  "@copilotkit/runtime": "1.93.2",
+  "@copilotkit/core": "1.93.1",
+  "@ag-ui/client": "1.0.8",
+  "@angular/core": "22.3.4",
+  "agent-framework-ag-ui": "1.9.0",
+  "agent-framework-core": "1.29.0",
+  "agent-framework-openai": "1.19.1"
  },
  "testedContext": {
   "os": "Microsoft Windows 11 Home Single Language",
@@ -192,10 +192,14 @@
    "child": true,
    "docPath": "generative-ui/tool-rendering",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [
+    8
+   ],
    "notes": [
-    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+    "Issue: the card shows the app's index.html instead of weather; /api/weather is never provided.",
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular).",
+    "Probes 2026-12-28: 0 of 2 pass (doc unchanged, verbatim code). Was ✅: new break."
    ],
    "links": []
   },
@@ -207,10 +211,14 @@
    "child": true,
    "docPath": "generative-ui/a2ui",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [
+    9
+   ],
    "notes": [
-    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+    "Issue: \"Couldn't generate the UI\" on every run; the agent never gets the catalog schema.",
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular).",
+    "Probes 2026-12-28: 0 of 2 pass (doc unchanged, verbatim code). Was ✅: new break."
    ],
    "links": []
   },
@@ -252,10 +260,14 @@
    "child": true,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [
+    7
+   ],
    "notes": [
-    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+    "Issue: after Mark high priority the agent says it sees no priority; the page shows no backend step for reading state.",
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular).",
+    "Probes 2026-12-28: 0 of 2 pass (doc unchanged, verbatim code). Was ✅: new break."
    ],
    "links": []
   },
@@ -267,13 +279,15 @@
    "child": true,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     1
    ],
    "links": [],
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the agent never sees the app context; the page shows no backend step for it.",
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
+    "Probes 2026-12-28: 0 of 2 pass (doc unchanged, verbatim code). Was ✅: new break."
    ]
   },
   {
@@ -299,10 +313,14 @@
    "child": true,
    "docPath": "human-in-the-loop/useInterrupt",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [
+    10
+   ],
    "notes": [
-    "Status set by the owner (2026-12-03): no result in the team doc's Angular table."
+    "Issue: no agent that pauses is shown, so the interrupt UI never appears.",
+    "Status set by the owner (2026-12-03): no result in the team doc's Angular table.",
+    "Probes 2026-12-28: 0 of 2 pass (doc unchanged, verbatim code). Was ✅: new break."
    ],
    "links": []
   },
@@ -314,10 +332,14 @@
    "child": true,
    "docPath": "human-in-the-loop/headless",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [
+    11
+   ],
    "notes": [
-    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular)."
+    "Issue: the ticketing agent is never shown or registered, and nothing interrupts.",
+    "Status from the team QA doc (2-shared/team-doc/team-testing-doc.docx), Microsoft-agent-framework (Python) > Guides (Angular).",
+    "Probes 2026-12-28: 0 of 2 pass (doc unchanged, verbatim code). Was ✅: new break."
    ],
    "links": []
   },

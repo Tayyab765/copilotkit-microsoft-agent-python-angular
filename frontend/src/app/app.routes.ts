@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 import { AppChrome } from './components/app-chrome';
 import { appConfig as mcpAppsConfig } from './features/mcp-apps/app.config'; // HARNESS: MCP Apps page provider, route-scoped
-import { appConfig as a2uiConfig } from './features/a2ui/app.config'; // HARNESS: A2UI page provider, route-scoped
+// CHANGED: the A2UI page provider is applied at the app root in src/main.ts (a route provider is ignored).
 import { appConfig as openGenUiConfig } from './features/open-generative-ui/app.config'; // HARNESS: Open Generative UI page provider, route-scoped
 
 /**
@@ -36,7 +36,7 @@ export const routes: Routes = [
   { path: 'frontend-tools/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.FrontendToolsDemo) },
   { path: 'gen-ui-tool-based/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiToolBasedDemo) },
   { path: 'gen-ui-tool-rendering/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiToolRenderingDemo) },
-  { path: 'a2ui/demo', providers: a2uiConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.A2uiPageDemo) },
+  { path: 'a2ui/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.A2uiPageDemo) },
   { path: 'mcp-apps/demo', providers: mcpAppsConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.McpAppsDemo) },
   { path: 'open-generative-ui/demo', providers: openGenUiConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.OpenGenerativeUiDemo) },
   // HARNESS: Components and surfaces pages: demos run in frontend-genui/ (:4802); these routes forward there.
