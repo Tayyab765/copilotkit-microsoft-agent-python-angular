@@ -1,8 +1,7 @@
 # doc: Sub-agents page (docs.copilotkit.ai/angular/ms-agent-python/multi-agent/subagents),
 # src/agents/subagents_agent.py, verbatim: the page's second block (its first block is the same file's
-# opening, repeated). The page calls `create_subagents_agent(...)` and says the supervisor exposes the
-# three tools, but never shows that function or the supervisor agent (FINDINGS.md #3). The block
-# at the end, marked ADDED, is HARNESS.
+# opening, repeated). The supervisor and `create_subagents_agent(...)` are in no snippet; they come from the
+# same file in the page's Code tab, verbatim at the end.
 from __future__ import annotations
 
 import asyncio
@@ -336,35 +335,132 @@ def critique_agent(
     """Delegate a critique task to the critique sub-agent."""
     return _delegate("critique_agent", task)
 
+# --- doc: the rest of src/agents/subagents_agent.py, from the page's Code tab, verbatim (2027-01-01)
+# ---------------------------------------------------------------------------
+# Supervisor agent factory
+# ---------------------------------------------------------------------------
 
-# ADDED: never shown on the page. `_invoke_sub_agent_async` raises "call create_subagents_agent(...) first",
-# so the page relies on this factory; built from the page's own pieces: the three sub-agents in
-# _SUB_AGENTS, a supervisor with the three delegation tools and the capture_current_state middleware,
-# wrapped in AgentFrameworkAgent with STATE_SCHEMA so `delegations` reaches the UI.
-_SUPERVISOR_INSTRUCTIONS = dedent(  # ADDED: the page never shows the supervisor's prompt
+
+SUPERVISOR_PROMPT = dedent(
     """
-    You are a supervisor. For research tasks call `research_agent`, for drafting call
-    `writing_agent`, for review call `critique_agent`. Delegate step by step: research first,
-    then write, then critique once, then answer the user with the final draft.
+    You are a supervisor agent that coordinates three specialized
+    sub-agents to produce high-quality deliverables.
+
+    Available sub-agents (call them as tools):
+      - research_agent: gathers facts on a topic.
+      - writing_agent:  turns facts + a brief into a polished draft.
+      - critique_agent: reviews a draft and suggests improvements.
+
+    For every non-trivial user request, delegate in sequence:
+    research_agent -> writing_agent -> critique_agent.
+    IMPORTANT: call EACH sub-agent EXACTLY ONCE per user request.
+    After critique_agent returns, do NOT call any sub-agent again -- return
+    a concise final answer to the user that incorporates the critique.
+    Pass the relevant facts/draft through the `task` argument of each tool.
+
+    Keep your own messages short — explain the plan once, delegate,
+    then return a concise summary once done. The UI shows the user a
+    live log of every sub-agent delegation.
     """
 ).strip()
 
 
-def create_subagents_agent(chat_client: BaseChatClient) -> AgentFrameworkAgent:  # ADDED
-    _SUB_AGENTS["research_agent"] = _make_sub_agent(chat_client, "research_agent", _RESEARCH_INSTRUCTIONS)
-    _SUB_AGENTS["writing_agent"] = _make_sub_agent(chat_client, "writing_agent", _WRITING_INSTRUCTIONS)
-    _SUB_AGENTS["critique_agent"] = _make_sub_agent(chat_client, "critique_agent", _CRITIQUE_INSTRUCTIONS)
-    supervisor = Agent(
+def _tool_call_ids(message: dict[str, Any]) -> set[str]:
+    tool_calls = message.get("tool_calls") or message.get("toolCalls") or []
+    if not isinstance(tool_calls, list):
+        return set()
+
+    ids: set[str] = set()
+    for call in tool_calls:
+        if isinstance(call, dict) and isinstance(call.get("id"), str):
+            ids.add(call["id"])
+    return ids
+
+
+def _tool_result_ids(messages: list[dict[str, Any]], start_index: int) -> set[str]:
+    ids: set[str] = set()
+    for message in messages[start_index + 1 :]:
+        if message.get("role") == "user":
+            break
+        if message.get("role") != "tool":
+            continue
+        call_id = message.get("tool_call_id") or message.get("toolCallId")
+        if isinstance(call_id, str):
+            ids.add(call_id)
+    return ids
+
+
+def _drop_orphan_assistant_tool_calls(messages: Any) -> list[dict[str, Any]]:
+    """Remove historical assistant tool calls that lack tool result messages.
+
+    The MS Agent Framework AG-UI bridge can preserve the assistant tool-call
+    snapshot while omitting the corresponding tool-role results. OpenAI rejects
+    that history on the next turn, so keep the final assistant text/state but
+    omit malformed historical tool-call entries before the supervisor runs.
+    """
+    if not isinstance(messages, list):
+        return []
+
+    clean: list[dict[str, Any]] = []
+    for index, message in enumerate(messages):
+        if not isinstance(message, dict):
+            continue
+        if message.get("role") == "assistant":
+            call_ids = _tool_call_ids(message)
+            if call_ids and not call_ids.issubset(_tool_result_ids(messages, index)):
+                continue
+        clean.append(message)
+    return clean
+
+
+class SubagentsFrameworkAgent(AgentFrameworkAgent):
+    """AgentFrameworkAgent that removes invalid historical tool-call snapshots."""
+
+    async def run(  # type: ignore[override]
+        self,
+        input_data: dict[str, Any],
+    ) -> AsyncGenerator[BaseEvent, None]:
+        patched_input = dict(input_data)
+        patched_input["messages"] = _drop_orphan_assistant_tool_calls(
+            input_data.get("messages")
+        )
+
+        async for event in super().run(patched_input):
+            yield event
+
+
+def create_subagents_agent(chat_client: BaseChatClient) -> SubagentsFrameworkAgent:
+    """Instantiate the Sub-Agents demo supervisor."""
+    # Build (and cache) the three sub-agents so the @tool entry points
+    # can find them via the module-level registry.
+    _SUB_AGENTS["research_agent"] = _make_sub_agent(
+        chat_client, "research_agent", _RESEARCH_INSTRUCTIONS
+    )
+    _SUB_AGENTS["writing_agent"] = _make_sub_agent(
+        chat_client, "writing_agent", _WRITING_INSTRUCTIONS
+    )
+    _SUB_AGENTS["critique_agent"] = _make_sub_agent(
+        chat_client, "critique_agent", _CRITIQUE_INSTRUCTIONS
+    )
+
+    base_agent = Agent(
         client=chat_client,
-        name="supervisor",
-        instructions=_SUPERVISOR_INSTRUCTIONS,
+        name="subagents_supervisor",
+        instructions=SUPERVISOR_PROMPT,
         tools=[research_agent, writing_agent, critique_agent],
+        default_options={"allow_multiple_tool_calls": False},
         middleware=[capture_current_state],
     )
-    return AgentFrameworkAgent(
-        agent=supervisor,
-        name="subagents",
-        description="Supervisor that delegates to research, writing and critique sub-agents.",
+
+    return SubagentsFrameworkAgent(
+        agent=base_agent,
+        name="CopilotKitMSAgentSubagentsSupervisor",
+        description=(
+            "Supervisor agent. Delegates research / writing / critique "
+            "to specialized sub-agents and surfaces the live "
+            "delegation log to the UI via shared state."
+        ),
         state_schema=STATE_SCHEMA,
         require_confirmation=False,
     )
+# --- end doc

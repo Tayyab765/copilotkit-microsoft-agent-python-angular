@@ -46,10 +46,11 @@ Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.93.2 (`@copilotkit/c
 - **Confirmed by harness:** the verbatim Python `ContextAwareAgent` (`backend/agents/readables_agent.py`) is served at `/readables`; the Angular side exists only as a HARNESS stand-in (`connectAgentContext`, `features/readables/colleagues-chat.component.ts`).
 
 ### [Sub-agents](https://docs.copilotkit.ai/angular/ms-agent-python/multi-agent/subagents)
-**#3 The supervisor is never shown and the Angular delegation log is a fragment.**
-- **Doc:** `_invoke_sub_agent_async` raises "sub-agent '...' is not registered; call create_subagents_agent(...) first", but `create_subagents_agent` and the supervisor `Agent` that exposes `research_agent` / `writing_agent` / `critique_agent` are never shown. The Angular snippet calls `readDelegations(...)` and `registerRenderToolCall(subAgentRendererConfig(name))` with `SubAgentName`, `this.agentId` and `this.feature`, none of them defined.
-- **Result:** with the page's code alone there is no agent to register and no delegation log to render.
-- **Confirmed by harness:** a HARNESS `create_subagents_agent` (bottom of `backend/agents/subagents_agent.py`) and a HARNESS delegation log (`features/subagents/subagents-chat.component.ts`).
+**#3 The Angular delegation log is a fragment, and every sub-agent call fails.**
+- **Doc:** `_invoke_sub_agent_async` raises "sub-agent '...' is not registered; call create_subagents_agent(...) first", but `create_subagents_agent` and the supervisor `Agent` that exposes `research_agent` / `writing_agent` / `critique_agent` are in no snippet, only in the Code tab's `subagents_agent.py`. The Angular snippet calls `readDelegations(...)` and `registerRenderToolCall(subAgentRendererConfig(name))` with `SubAgentName`, `this.agentId` and `this.feature`, none of them defined.
+- **Result:** the Angular snippet doesn't compile as given, so the delegation log has to be written by hand.
+- **Error (backend):** with the Code tab's `subagents_agent.py` verbatim, the log's first entry is `research_agent · failed`: `ChatClientException: ... <asyncio.locks.Event object ...> is bound to a different event loop`, or the run hangs on the first sub-agent; no sub-agent ever returned (3 runs, 2027-01-01). `_invoke_sub_agent` uses `asyncio.run` in a worker thread on the supervisor's chat client.
+- **Harness:** the delegation log in `features/subagents/subagents-chat.component.ts` is hand-written; the verbatim snippet is in `frontend/doc-verbatim/multi-agent-subagents/`.
 
 ### [Components and surfaces](https://docs.copilotkit.ai/ms-agent-python/generative-ui/components) (and Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode, Adopt from A2UI)
 **#4 No Microsoft Agent Framework agent is given; the quickstart agent never sees the `render_ui` guide, so nothing renders.**

@@ -6,7 +6,7 @@ The agent server of the harness: `agent_server.py` (FastAPI) serves one AG-UI en
 | File | What |
 |---|---|
 | `agent_server.py` | The Microsoft Agent Framework quickstart's Python `main.py` (lines marked `# doc`; docs.copilotkit.ai/ms-agent-python/quickstart). The Angular quickstart shows no backend (FINDINGS.md minor notes). Endpoints: `/default` (quickstart and guide pages), `/subagents`, `/readables`, all `single_user=True`; `GET /health` for `start-all.sh` and CI. |
-| `agents/subagents_agent.py` | The Sub-agents page's agent, verbatim, plus a HARNESS `create_subagents_agent` the page never shows (FINDINGS.md #3). |
+| `agents/subagents_agent.py` | The Sub-agents page's agent, verbatim; the supervisor and `create_subagents_agent` come from the page's Code tab (FINDINGS.md #3). |
 | `agents/readables_agent.py` | The Readables page's `main.py (excerpt)`, verbatim (FINDINGS.md #2). |
 
 ## Run

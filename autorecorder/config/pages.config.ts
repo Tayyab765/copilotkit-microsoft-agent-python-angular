@@ -338,7 +338,7 @@ export const PAGES = definePages([
     extraTabs: [
       { filePath: 'frontend/doc-verbatim/multi-agent-subagents/agent-state-feature.component.ts', startLine: 1, endLine: 17 },
       { filePath: 'frontend/src/app/features/subagents/subagents-chat.component.ts', startLine: 1, endLine: 38 },
-      { filePath: 'backend/agents/subagents_agent.py', startLine: 335, endLine: 370 },
+      { filePath: 'backend/agents/subagents_agent.py', startLine: 339, endLine: 466 },
     ],
     prompt: 'Write a short blog post about solar panels: research it, draft it, then critique it.',
   },

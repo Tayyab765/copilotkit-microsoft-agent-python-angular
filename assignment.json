@@ -390,7 +390,7 @@
     3
    ],
    "notes": [
-    "Issue: create_subagents_agent and the supervisor agent are never shown; the Angular snippet uses readDelegations, subAgentRendererConfig and SubAgentName, which are never defined.",
+    "Issue: the Angular delegation log is a fragment (readDelegations, subAgentRendererConfig and SubAgentName are never defined); the Code tab frontend is React only. Every sub-agent call also fails (\"bound to a different event loop\").",
     "Status set by the owner (2026-12-03): no result in the team doc's Angular table."
    ],
    "links": []
